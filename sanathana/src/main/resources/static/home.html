@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Sanatana Vani - Our Eternal Heritage</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+    <!-- Preload hero symbols to prevent flicker -->
+    <link rel="preload" as="image" href="https://upload.wikimedia.org/wikipedia/commons/8/8e/Om_symbol.svg">
+    <link rel="preload" as="image" href="https://upload.wikimedia.org/wikipedia/commons/2/28/Swastika_%28Hinduism%29.svg">
+    <link rel="preload" as="image" href="https://upload.wikimedia.org/wikipedia/commons/6/6a/Trishul_symbol.svg">
+    <link rel="preload" as="image" href="https://upload.wikimedia.org/wikipedia/commons/9/99/Sacred_Lotus.svg">
+
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+
+        body{
+          font-family:'Georgia','Times New Roman',serif;
+          color:#333; line-height:1.6;
+          background:linear-gradient(135deg,#FDC360 0%,#FFEAA7 25%,#FFF 50%,#FFEAA7 75%,#FDC360 100%);
+          background-attachment:fixed; overflow-x:hidden;
+        }
+
+        /* Header */
+        header{
+          background:linear-gradient(135deg,rgba(253,195,96,.95) 0%,rgba(255,234,167,.95) 50%,rgba(253,195,96,.95) 100%);
+          padding:1rem 0; box-shadow:0 4px 20px rgba(139,69,19,.2);
+          position:sticky; top:0; z-index:1000; backdrop-filter:blur(10px);
+        }
+        .navbar{ padding:.5rem 2rem; }
+        .logo{ display:flex; align-items:center; gap:1rem; }
+        .logo-icon{ font-size:2.5rem; filter:drop-shadow(2px 2px 4px rgba(0,0,0,.2)); }
+        .logo-text h1{ color:#8B4513; font-size:1.8rem; font-weight:700; margin:0; text-shadow:2px 2px 4px rgba(255,255,255,.5); }
+        .logo-text p{ color:#D2691E; font-size:.9rem; font-style:italic; margin:0; }
+        .navbar-nav .nav-link{
+          color:#8B4513 !important; font-weight:600; padding:.5rem 1.2rem !important; margin:0 .3rem;
+          border-radius:8px; transition:all .3s; font-size:1.05rem;
+        }
+        .navbar-nav .nav-link:hover{ background:rgba(139,69,19,.1); transform:translateY(-2px); }
+        .dropdown-menu{
+          background:linear-gradient(135deg,#FFF 0%,#FFF8DC 100%);
+          border:2px solid #FDC360; border-radius:15px; box-shadow:0 10px 30px rgba(0,0,0,.2); padding:.5rem;
+        }
+        .dropdown-item{ color:#8B4513; padding:.8rem 1.2rem; border-radius:10px; transition:all .3s; font-weight:500; }
+        .dropdown-item:hover{ background:linear-gradient(135deg,#FDC360,#FFE4B5); color:#8B4513; transform:translateX(5px); }
+        .navbar-toggler{ border-color:#8B4513; }
+        .navbar-toggler-icon{
+          background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(139, 69, 19, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* HERO */
+        .hero{
+          position:relative; min-height:500px; display:flex; align-items:center; justify-content:center;
+          text-align:center; padding:4rem 2rem; color:#fff; overflow:hidden;
+          background:linear-gradient(135deg,#FF6B35 0%, #FDC360 50%, #FF8C42 100%);
+          isolation:isolate; /* keep mix-blend effects contained */
+        }
+
+        /* Symbol cycle (4 images cross-fading with pop) */
+        .hero .symbol-layer{
+          position:absolute; inset:0; z-index:1; pointer-events:none;
+          display:grid; place-items:center;
+        }
+        .hero .symbol{
+          position:absolute; width:260px; height:260px;
+          background-repeat:no-repeat; background-position:center; background-size:contain;
+          opacity:.0; transform:scale(.9);
+          filter:drop-shadow(0 0 18px rgba(255,255,255,.35));
+          animation:cycle 16s infinite ease-in-out;
+          mix-blend-mode:screen; /* gentle glow on gradients */
+        }
+        .hero .symbol:nth-child(1){ animation-delay:0s;    background-image:url("https://upload.wikimedia.org/wikipedia/commons/8/8e/Om_symbol.svg"); }
+        .hero .symbol:nth-child(2){ animation-delay:4s;    background-image:url("https://upload.wikimedia.org/wikipedia/commons/2/28/Swastika_%28Hinduism%29.svg"); }
+        .hero .symbol:nth-child(3){ animation-delay:8s;    background-image:url("https://upload.wikimedia.org/wikipedia/commons/6/6a/Trishul_symbol.svg"); }
+        .hero .symbol:nth-child(4){ animation-delay:12s;   background-image:url("https://upload.wikimedia.org/wikipedia/commons/9/99/Sacred_Lotus.svg"); }
+
+        @keyframes cycle{
+          0%   { opacity:0;   transform:scale(.9);  }
+          8%   { opacity:.22; transform:scale(1.08);}
+          16%  { opacity:.30; transform:scale(1.16);}
+          22%  { opacity:.22; transform:scale(1.08);}
+          25%  { opacity:0;   transform:scale(.95);}
+          100% { opacity:0;   transform:scale(.95);}
+        }
+
+        .hero-content{ position:relative; z-index:2; }
+        .hero h2{
+          font-size:3.2rem; margin-bottom:1rem; text-shadow:0 0 20px rgba(0,0,0,.6); animation:fadeInDown 1s both;
+        }
+        .hero p{
+          font-size:1.4rem; margin-bottom:2rem; text-shadow:0 0 15px rgba(0,0,0,.5); animation:fadeInUp 1s both .15s;
+        }
+        /* Floating Sacred Symbols (Multi-Layer Fade + Drift) */
+.hero-symbols {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Each symbol layer */
+.hero-symbol {
+    position: absolute;
+    font-size: 14rem;
+    opacity: 0;
+    filter: blur(1px);
+    animation: drift 16s infinite linear, fadeCycle 12s infinite ease-in-out;
+}
+
+/* Drift Motion */
+@keyframes drift {
+    0%   { transform: translate(-8%, -8%) rotate(0deg); }
+    50%  { transform: translate(8%, 8%) rotate(8deg); }
+    100% { transform: translate(-8%, -8%) rotate(0deg); }
+}
+
+/* Fade Sequence (Each layer times differently) */
+@keyframes fadeCycle {
+    0%, 10%   { opacity: 0; }
+    20%, 30%  { opacity: 0.18; }
+    40%, 100% { opacity: 0; }
+}
+
+/* Ensure hero text stays above background */
+.hero-content {
+    position: relative;
+    z-index: 10;
+}
+
+
+/* Drift Movement */
+@keyframes drift {
+    0%   { transform: translate(-8%, -8%) rotate(0deg); }
+    50%  { transform: translate(8%, 8%) rotate(8deg); }
+    100% { transform: translate(-8%, -8%) rotate(0deg); }
+}
+
+/* Fade Sequence (Each layer times differently) */
+@keyframes fadeCycle {
+    0%, 10%   { opacity: 0; }
+    20%, 30%  { opacity: 0.18; }
+    40%, 100% { opacity: 0; }
+}
+
+/* Ensure hero text stays above background */
+.hero-content {
+    position: relative;
+    z-index: 10;
+}
+
+/* Fade / Pop Between Symbols */
+@keyframes fadeSymbols {
+    0%,20% { opacity: 0.12; content: "🕉"; }
+    25%,40% { opacity: 0.12; content: "卐"; }
+    45%,60% { opacity: 0.12; content: "🔱"; }
+    65%,80% { opacity: 0.12; content: "🌸"; }
+    85%,100% { opacity: 0.12; content: "🙏"; }
+}
+
+/* Ensure hero text stays on top */
+.hero-content {
+    position: relative;
+    z-index: 10;
+}
+
+
+        @keyframes fadeInDown{ from{ opacity:0; transform:translateY(-30px);} to{ opacity:1; transform:translateY(0);} }
+        @keyframes fadeInUp{ from{ opacity:0; transform:translateY(30px);} to{ opacity:1; transform:translateY(0);} }
+
+        .cta-button{
+          background:linear-gradient(135deg,#FF6B35,#FF8C42); color:#fff; padding:1.1rem 2.2rem;
+          border:none; border-radius:50px; font-size:1.1rem; font-weight:700; cursor:pointer;
+          box-shadow:0 6px 20px rgba(255,107,53,.4); transition:all .35s; position:relative; overflow:hidden;
+        }
+        .cta-button::before{
+          content:""; position:absolute; top:50%; left:50%; width:0; height:0; border-radius:50%;
+          background:rgba(255,255,255,.32); transform:translate(-50%,-50%); transition:width .6s, height .6s;
+        }
+        .cta-button:hover::before{ width:420px; height:420px; }
+        .cta-button:hover{ transform:translateY(-4px) scale(1.03); box-shadow:0 12px 36px rgba(255,107,53,.55); }
+
+        /* Sections */
+        .dharma-section{
+          padding:3rem 0;
+          background:linear-gradient(135deg,rgba(253,195,96,.3) 0%, rgba(255,255,255,.9) 50%, rgba(253,195,96,.3) 100%);
+          position:relative; overflow:hidden;
+        }
+        .dharma-section::before,
+        .dharma-section::after{
+          content:'🕉'; position:absolute; font-size:20rem; opacity:.05;
+        }
+        .dharma-section::before{ top:-80px; right:-80px; transform:rotate(15deg); }
+        .dharma-section::after{ bottom:-80px; left:-80px; transform:rotate(-15deg); }
+
+        .section-title{
+          text-align:center; font-size:2.4rem; color:#8B4513; margin-bottom:1rem;
+          text-shadow:0 0 12px rgba(255,185,80,.5); position:relative; animation:slideIn 1s both;
+        }
+        .section-title::after{
+          content:""; display:block; width:120px; height:3px;
+          background:linear-gradient(90deg,#FF6B35,#FDC360,#FF6B35);
+          margin:1rem auto; border-radius:2px; animation:expandWidth 1s both;
+        }
+        @keyframes slideIn{ from{opacity:0; transform:translateX(-50px);} to{opacity:1; transform:translateX(0);} }
+        @keyframes expandWidth{ from{width:0;} to{width:120px;} }
+
+        .dharma-content{ max-width:1100px; margin:0 auto; }
+        .dharma-intro{
+          text-align:center; font-size:1.05rem; color:#555; line-height:1.8; margin-bottom:2rem; padding:1.5rem;
+          background:rgba(255,255,255,.86); border-radius:15px; box-shadow:0 8px 25px rgba(0,0,0,.08);
+          border-left:4px solid #FF6B35; animation:fadeIn 1.2s both;
+        }
+        @keyframes fadeIn{ from{opacity:0;} to{opacity:1;} }
+
+        .dharma-cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; margin-top:2rem; }
+        .dharma-card{
+          background:#fff; padding:1.8rem; border-radius:15px; box-shadow:0 8px 30px rgba(0,0,0,.08);
+          transition:all .4s cubic-bezier(.175,.885,.32,1.275); position:relative; overflow:hidden; border-top:4px solid #FF6B35;
+        }
+        .dharma-card::before{
+          content:""; position:absolute; top:0; left:-100%; width:100%; height:100%;
+          background:linear-gradient(90deg,transparent,rgba(253,195,96,.25),transparent); transition:left .6s;
+        }
+        .dharma-card:hover::before{ left:100%; }
+        .dharma-card:hover{ transform:translateY(-8px) scale(1.02); box-shadow:0 15px 45px rgba(253,195,96,.35); }
+        .dharma-icon{ font-size:2.6rem; margin-bottom:.8rem; display:block; animation:bounce 2s infinite; }
+        @keyframes bounce{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);} }
+        .dharma-card h4{ color:#8B4513; font-size:1.4rem; margin-bottom:.6rem; font-weight:700; }
+        .dharma-card p{ color:#666; font-size:.95rem; line-height:1.7; }
+
+        .dharma-quote{
+          text-align:center; font-size:1.2rem; color:#8B4513; font-style:italic; margin-top:2rem; padding:1.2rem;
+          background:linear-gradient(135deg,#FFE4B5,#FFF8DC); border-radius:15px; border:3px solid #FDC360;
+          box-shadow:0 8px 25px rgba(0,0,0,.08);
+        }
+
+        .temple-section{
+          padding:3rem 0;
+          background:linear-gradient(135deg,rgba(253,195,96,.3) 0%, rgba(255,255,255,.9) 50%, rgba(253,195,96,.3) 100%);
+        }
+        .temple-card{
+          background:#fff; padding:1.8rem; border-radius:15px; box-shadow:0 8px 30px rgba(0,0,0,.08);
+          transition:all .4s cubic-bezier(.175,.885,.32,1.275); position:relative; overflow:hidden; border-top:4px solid #FF6B35;
+        }
+        .temple-card::before{ content:""; position:absolute; top:0; left:-100%; width:100%; height:100%;
+          background:linear-gradient(90deg,transparent,rgba(253,195,96,.25),transparent); transition:left .6s; }
+        .temple-card:hover::before{ left:100%; }
+        .temple-card:hover{ transform:translateY(-8px) scale(1.02); box-shadow:0 15px 45px rgba(253,195,96,.35); }
+        .temple-title{ color:#8B4513; font-size:1.5rem; margin-bottom:.5rem; font-weight:700; }
+        .temple-location{ color:#FF6B35; font-size:.95rem; margin-bottom:.8rem; display:flex; align-items:center; gap:.5rem; }
+        .temple-description{ color:#666; font-size:.95rem; line-height:1.7; }
+        .read-more-btn{
+          display:inline-block; background:linear-gradient(135deg,#FF6B35,#FDC360); color:#fff !important; padding:10px 20px;
+          font-size:1rem; font-weight:700; border:none; border-radius:10px; cursor:pointer; transition:all .3s ease;
+          box-shadow:0 6px 12px rgba(255,107,53,.3);
+        }
+        .read-more-btn:hover{ transform:translateY(-4px) scale(1.02); box-shadow:0 12px 25px rgba(255,107,53,.5); }
+        .modal.fade .modal-dialog{ transform:translateY(-50px); transition:transform .4s ease-out; }
+        .modal.fade.show .modal-dialog{ transform:translateY(0); }
+
+        /* Particles (global subtle sparkles) */
+        .particles{ position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; overflow:hidden; z-index:-1; }
+        .particle{
+          position:absolute; width:8px; height:8px; background:rgba(255,200,100,.6); border-radius:50%;
+          box-shadow:0 0 10px rgba(253,195,96,.85); animation:floatUp 12s linear infinite, glow 2s ease-in-out infinite;
+        }
+        @keyframes glow{ 0%{opacity:.4; transform:scale(.9);} 50%{opacity:1; transform:scale(1.2);} 100%{opacity:.4; transform:scale(.9);} }
+        @keyframes floatUp{ 0%{ transform:translateY(100vh) translateX(0);} 100%{ transform:translateY(-10vh) translateX(20px);} }
+
+        /* Reveal-on-scroll */
+        .scroll-animate{ opacity:0; transform:translateY(40px); transition:all .8s ease-out; }
+        .scroll-animate.visible{ opacity:1; transform:translateY(0); }
+        .scroll-left{ opacity:0; transform:translateX(-60px); transition:all .8s ease-out; }
+        .scroll-left.visible{ opacity:1; transform:translateX(0); }
+        .scroll-right{ opacity:0; transform:translateX(60px); transition:all .8s ease-out; }
+        .scroll-right.visible{ opacity:1; transform:translateX(0); }
+
+        /* Footer */
+        footer{ background:linear-gradient(135deg,#3E2723,#5D4037); color:#FFE4B5; padding:2rem; text-align:center; }
+        footer p{ margin-bottom:.5rem; }
+
+        /* Responsive tweaks */
+        @media (max-width:992px){
+          .hero h2{ font-size:2.6rem; }
+          .hero p{ font-size:1.2rem; }
+          .hero .symbol{ width:220px; height:220px; }
+        }
+        @media (max-width:576px){
+          .hero{ padding:3rem 1.2rem; min-height:420px; }
+          .hero h2{ font-size:2.1rem; }
+          .hero p{ font-size:1.05rem; }
+          .hero .symbol{ width:180px; height:180px; }
+        }
+        .breathing-image {
+    animation: breatheGlow 4.5s ease-in-out infinite;
+    transition: transform .4s ease;
+}
+
+@keyframes breatheGlow {
+    0%   { transform: scale(1); box-shadow: 0 0 14px rgba(255, 181, 70, 0.45); }
+    50%  { transform: scale(1.08); box-shadow: 0 0 28px rgba(255, 190, 100, 0.85); }
+    100% { transform: scale(1); box-shadow: 0 0 14px rgba(255, 181, 70, 0.45); }
+}
+        /* Sanskrit Mantra Mist Background */
+.sanskrit-bg {
+  position: relative;
+  overflow: hidden;
+}
+
+.sanskrit-bg::after {
+  content: "ॐ नमः शिवाय ॐ नमो नारायणाय श्री राम जय राम जय जय राम हरे कृष्ण हरे राम";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 300%;
+  height: 300%;
+  opacity: 0.06;
+  font-size: 4rem;
+  line-height: 6rem;
+  color: #8B4513;
+  white-space: nowrap;
+  transform: rotate(-20deg);
+  animation: mantraFloat 45s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes mantraFloat {
+  from { transform: translate(-30%, -30%) rotate(-20deg); }
+  to   { transform: translate(20%, 20%) rotate(-20deg); }
+}
+        /* Gold Ripple Hover Glow on Cards */
+.temple-card, .dharma-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.temple-card::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:radial-gradient(circle, rgba(255,200,120,0.45) 0%, transparent 60%);
+  opacity:0;
+  transform:scale(0.2);
+  transition:transform .6s ease, opacity .6s ease;
+}
+
+.temple-card:hover::after {
+  opacity:.45;
+  transform:scale(1.8);
+}
+
+        .explore-btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, #FF8C42, #FDC360);
+    color: #fff !important;
+    font-size: 1.15rem;
+    font-weight: 700;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 10px 25px rgba(253, 150, 60, 0.4);
+    position: relative;
+    overflow: hidden;
+    transition: 0.35s ease;
+}
+
+.explore-btn::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255,255,255,0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: 0.55s ease;
+}
+
+.explore-btn:hover::after {
+    width: 350px;
+    height: 350px;
+}
+
+.explore-btn:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 18px 35px rgba(253, 150, 60, 0.5);
+}
+
+
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <div class="logo">
+                    <div class="logo-icon">🕉</div>
+                    <div class="logo-text">
+                        <h1>Swadharma Setu</h1>
+                        <p>The Eternal Voice</p>
+                    </div>
+                </div>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <!-- Generations -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="generationsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Generations
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="generationsDropdown">
+                            <li><a class="dropdown-item" href="#children"> Children</a></li>
+                            <li><a class="dropdown-item" href="#youngsters"> Youngsters</a></li>
+                            <li><a class="dropdown-item" href="#oldage"> Old Age</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#learning-path"> Learning Paths</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Culture (now a dropdown containing Festivals) -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="cultureDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Culture
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="cultureDropdown">
+                            <li><a class="dropdown-item" href="#culture">Overview</a></li>
+                            <li><a class="dropdown-item" href="#traditions">Traditions</a></li>
+                            <li><a class="dropdown-item" href="#dance">Classical Dance</a></li>
+                            <li><a class="dropdown-item" href="#food">Food & Prasadam</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#festivals"> Festivals</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Temples (now dropdown with subsections) -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#temples" id="templesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Temples
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="templesDropdown">
+                            <li><a class="dropdown-item" href="#temples">Temple Section</a></li>
+                            <li><a class="dropdown-item" href="#jyotirlingas">Jyotirlingas</a></li>
+                            <li><a class="dropdown-item" href="#shakti-peethas">Shakti Peethas</a></li>
+                            <li><a class="dropdown-item" href="#char-dham">Char Dham</a></li>
+                            <li><a class="dropdown-item" href="#panch-kedar">Panch Kedar</a></li>
+                            <li><a class="dropdown-item" href="#temple-heritage">Temple Heritage</a></li>
+                            <li><a class="dropdown-item" href="#ancient-temples">Ancient Temples</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Chants & Shlokas (dropdown) -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="chantsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Chants & Shlokas
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="chantsDropdown">
+                            <li><a class="dropdown-item" href="#mantras"> Mantras</a></li>
+                            <li><a class="dropdown-item" href="#shlokas"> Shlokas</a></li>
+                            <li><a class="dropdown-item" href="#chanting-guides"> Chanting Guides</a></li>
+                            <li><a class="dropdown-item" href="#pronunciation"> Pronunciation & Audio</a></li>
+                            <li><a class="dropdown-item" href="#translations"> Translations & Meanings</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- About -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+
+                    <!-- Login / Signup Button -->
+                    <li class="nav-item ms-3">
+                        <a href="#" onclick="logout()" class="nav-link">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+
+    <!-- Floating Drift Symbols -->
+    <div class="hero-symbols">
+
+        <!-- OM -->
+        <div class="hero-symbol" style="top: 20%; left: 12%; animation-delay: 3s;">
+            🕉
+        </div>
+
+        <!-- SWASTIK -->
+        <div class="hero-symbol" style="top: 55%; left: 70%; animation-delay: 5s;">
+            卐
+        </div>
+
+        <!-- TRISHUL -->
+        <div class="hero-symbol" style="top: 75%; left: 25%; animation-delay: 6s;">
+            🔱
+        </div>
+
+        <!-- LOTUS -->
+        <div class="hero-symbol" style="top: 35%; left: 50%; animation-delay: 9s;">
+            🌸
+        </div>
+
+    </div>
+
+    <div class="hero-content">
+        <h2>Rediscover Our Timeless Heritage</h2>
+        <p>Where Ancient Wisdom Meets Modern Understanding</p>
+        <button class="cta-button">Begin Your Journey</button>
+    </div>
+
+</section>
+
+
+
+<!-- Sanatana Dharma -->
+<section class="dharma-section sanskrit-bg">
+    <div class="container">
+        <h2 class="section-title">Hindu Sanatana Dharma</h2>
+        <div class="dharma-content">
+            <div class="dharma-intro">
+                Sanatana Dharma, the eternal way of life, is not merely a religion but a comprehensive philosophy
+                that encompasses the timeless principles of righteousness, duty, and cosmic order. It teaches us
+                to live in harmony with the universe, respect all forms of life, and seek truth through knowledge,
+                devotion, and righteous action. Our ancient scriptures guide us towards self-realization and
+                ultimate liberation while maintaining balance in our daily lives.
+            </div>
+
+            <div class="dharma-cards">
+                <div class="dharma-card">
+                    <span class="dharma-icon">📿</span>
+                    <h4>Dharma</h4>
+                    <p>The cosmic law of righteousness and moral duty that sustains the universe. Living according to dharma means following truth and ethical conduct.</p>
+                </div>
+                <div class="dharma-card">
+                    <span class="dharma-icon">🔄</span>
+                    <h4>Karma</h4>
+                    <p>The law of cause and effect that governs all actions. Actions create reactions—teaching responsibility and purity of intention.</p>
+                </div>
+                <div class="dharma-card">
+                    <span class="dharma-icon">🕉</span>
+                    <h4>Moksha</h4>
+                    <p>Liberation from the cycle of birth and death through self-knowledge, devotion, and spiritual practice.</p>
+                </div>
+                <div class="dharma-card">
+                    <span class="dharma-icon">🧘</span>
+                    <h4>Yoga</h4>
+                    <p>Union with the Divine via meditation, breath, and ethical living for holistic wellbeing.</p>
+                </div>
+                <div class="dharma-card">
+                    <span class="dharma-icon">📚</span>
+                    <h4>Vedas</h4>
+                    <p>Ancient scriptures revealed to sages—the foundation of Hindu philosophy and ritual wisdom.</p>
+                </div>
+                <div class="dharma-card">
+                    <span class="dharma-icon">🙏</span>
+                    <h4>Bhakti</h4>
+                    <p>The path of love and surrender that brings divine grace into daily life.</p>
+                </div>
+            </div>
+
+            <div class="dharma-quote">
+                "सत्यमेव जयते" (Satyameva Jayate)<br>
+                <small style="font-size:1.1rem; color:#666;">Truth Alone Triumphs</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Temples -->
+<!-- Temples Section -->
+<section id="temples" class="temple-section sanskrit-bg" style="padding:70px 0;">
+    <div class="container">
+
+        <h2 class="section-title text-center mb-3">Sacred Temples of India</h2>
+        <p class="text-center mb-5" style="color:#555; font-size:1.15rem;">
+            Explore India’s divine heritage, ancient architecture, and spiritual wonders.
+        </p>
+
+        <div class="row g-4">
+            <!-- Temple 1 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="temple-card shadow-sm">
+                    <div class="temple-image"
+                         style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/4/4e/Tirumala_090615.jpg');">
+                    </div>
+                    <div class="temple-content">
+                        <h3 class="temple-title">Tirupati Balaji Temple</h3>
+                        <div class="temple-location">📍 Tirumala, Andhra Pradesh</div>
+                        <p class="temple-description">One of the world's most visited pilgrimage centers.</p>
+                        <button class="read-more-btn" data-bs-toggle="modal" data-bs-target="#t1">Read More →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Temple 2 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="temple-card shadow-sm">
+                    <div class="temple-image"
+                         style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/e/e0/Madurai_Meenakshi_temple_gopuram.jpg');">
+                    </div>
+                    <div class="temple-content">
+                        <h3 class="temple-title">Meenakshi Amman Temple</h3>
+                        <div class="temple-location">📍 Madurai, Tamil Nadu</div>
+                        <p class="temple-description">A masterpiece of ancient Dravidian architecture.</p>
+                        <button class="read-more-btn" data-bs-toggle="modal" data-bs-target="#t2">Read More →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Temple 3 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="temple-card shadow-sm">
+                    <div class="temple-image"
+                         style="background-image:url('https://static.toiimg.com/photo/61820954/.jpg');">
+                    </div>
+                    <div class="temple-content">
+                        <h3 class="temple-title">Golden Temple</h3>
+                        <div class="temple-location">📍 Amritsar, Punjab</div>
+                        <p class="temple-description">A symbol of peace, purity, and universal brotherhood.</p>
+                        <button class="read-more-btn" data-bs-toggle="modal" data-bs-target="#t3">Read More →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Temple 4 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="temple-card shadow-sm">
+                    <div class="temple-image"
+                         style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/1/10/Somanath_mandir_%28cropped%29.jpg');">
+                    </div>
+                    <div class="temple-content">
+                        <h3 class="temple-title">Somnath Temple</h3>
+                        <div class="temple-location">📍 Gujarat</div>
+                        <p class="temple-description">One of the 12 sacred Jyotirlingas of Lord Shiva.</p>
+                        <button class="read-more-btn" data-bs-toggle="modal" data-bs-target="#t4">Read More →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Temple 5 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="temple-card shadow-sm">
+                    <div class="temple-image"
+                         style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/0/00/Kedarnath_Temple_in_June_2023.jpg');">
+                    </div>
+                    <div class="temple-content">
+                        <h3 class="temple-title">Kedarnath Temple</h3>
+                        <div class="temple-location">📍 Uttarakhand</div>
+                        <p class="temple-description">One of the holiest Shiva temples in the Himalayas.</p>
+                        <button class="read-more-btn" data-bs-toggle="modal" data-bs-target="#t5">Read More →</button>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- Temple 6 (NEW - Puri Jagannath Temple) -->
+            <div class="col-lg-4 col-md-6">
+                <div class="temple-card shadow-sm">
+                    <div class="temple-image"
+                         style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/0/0c/Jagannath_Puri_Temple.jpg');">
+                    </div>
+                    <div class="temple-content">
+                        <h3 class="temple-title">Jagannath Temple</h3>
+                        <div class="temple-location">📍 Puri, Odisha</div>
+                        <p class="temple-description">One of the Char Dham pilgrimage sites famous for Rath Yatra.</p>
+                        <button class="read-more-btn" data-bs-toggle="modal" data-bs-target="#t7">Read More →</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+
+
+<!-- Festivals Section -->
+<section id="festivals" class="temple-section sanskrit-bg" style="padding:4rem 0; margin-top:4rem;">
+    <div class="container">
+
+        <h2 class="section-title scroll-left">Major Hindu Festivals</h2>
+        <p class="text-center mb-5" style="color:#666; font-size:1.1rem;">
+            Celebrations that illuminate our culture, devotion, and eternal traditions.
+        </p>
+
+        <div class="row g-4">
+
+            <!-- Dussehra -->
+            <div class="col-lg-6 col-md-6 scroll-left">
+                <div class="temple-card">
+                    <div class="temple-image"
+                         style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Dussehra_festival.jpg/640px-Dussehra_festival.jpg');
+                               height:230px; border-radius:12px; background-size:cover;">
+                    </div>
+                    <div class="temple-content">
+                        <h3 class="temple-title">Vijayadashami (Dussehra)</h3>
+                        <div class="temple-location">📍 Celebrated Across India</div>
+                        <p class="temple-description">Festival symbolizing the victory of good over evil, marking Lord Rama’s triumph over Ravana.</p>
+                        <button class="read-more-btn" data-bs-toggle="modal" data-bs-target="#dussehraModal">Read More →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diwali -->
+            <div class="col-lg-6 col-md-6 scroll-right">
+                <div class="temple-card">
+                    <div class="temple-image"
+                         style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Diwali_Diyas_in_India.jpg/640px-Diwali_Diyas_in_India.jpg');
+                               height:230px; border-radius:12px; background-size:cover;">
+                    </div>
+                    <div class="temple-content">
+                        <h3 class="temple-title">Diwali – Festival of Lights</h3>
+                        <div class="temple-location">📍 Bharath</div>
+                        <p class="temple-description">Symbolizes the triumph of light over darkness and the return of Lord Rama to Ayodhya.</p>
+                        <button class="read-more-btn" data-bs-toggle="modal" data-bs-target="#diwaliModal">Read More →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sankranthi -->
+            <div class="col-lg-6 col-md-6 scroll-left">
+                <div class="temple-card">
+                    <div class="temple-image"
+                         style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Pongal_festival_cow.jpg/640px-Pongal_festival_cow.jpg');
+                               height:230px; border-radius:12px; background-size:cover;">
+                    </div>
+                    <div class="temple-content">
+                        <h3 class="temple-title">Makara Sankranthi / Pongal</h3>
+                        <div class="temple-location">📍 South India</div>
+                        <p class="temple-description">A harvest festival thanking the Sun God and celebrating abundance and prosperity.</p>
+                        <button class="read-more-btn" data-bs-toggle="modal" data-bs-target="#sankranthiModal">Read More →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ugadi -->
+            <div class="col-lg-6 col-md-6 scroll-right">
+                <div class="temple-card">
+                    <div class="temple-image"
+                         style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Ugadi_festival.jpg/640px-Ugadi_festival.jpg');
+                               height:230px; border-radius:12px; background-size:cover;">
+                    </div>
+                    <div class="temple-content">
+                        <h3 class="temple-title">Ugadi – Telugu New Year</h3>
+                        <div class="temple-location">📍 Andhra Pradesh & Karnataka</div>
+                        <p class="temple-description">Marks the beginning of a new year with fresh beginnings, rituals, and prayers.</p>
+                        <button class="read-more-btn" data-bs-toggle="modal" data-bs-target="#ugadiModal">Read More →</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- EXPLORE MORE BUTTON -->
+        <div class="text-center mt-5">
+            <a href="festivals.html" class="explore-btn">
+                🌟 Explore All Festivals & Their Importance →
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Culture -->
+<!-- Culture -->
+<section id="culture" class="temple-section sanskrit-bg" style="padding: 3rem 0; margin-top: 3rem;">
+    <div class="container">
+        <h2 class="section-title scroll-left">Hindu Traditions & Cultural Heritage</h2>
+        <p class="text-center mb-4" style="color:#666; font-size:1.05rem;">
+            Explore the sacred traditions that define the spiritual soul of Bharath.
+        </p>
+
+        <div class="row g-4">
+
+            <!-- 1 -->
+            <div class="col-lg-4 col-md-6 scroll-left">
+                <div class="temple-card h-100" style="padding:1.2rem;">
+                    <div class="temple-image"
+                         style="background-image:url('https://www.culturalchronicles.com/wp-content/uploads/2024/07/compress_diwali_2022_reasons.webp');
+                                height:180px; background-size:cover; border-radius:10px;">
+                    </div>
+                    <h3 class="temple-title mt-3">Sacred Hindu Festivals</h3>
+                    <p class="temple-description">
+                        Diwali, Holi, Pongal, Navratri — celebrations of devotion and unity.
+                    </p>
+                    <button class="read-more-btn mt-auto" data-bs-toggle="modal" data-bs-target="#festivalModal">Read More →</button>
+                </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="col-lg-4 col-md-6 scroll-animate">
+                <div class="temple-card h-100" style="padding:1.2rem;">
+                    <div class="temple-image"
+                         style="background-image:url('https://cdn.britannica.com/99/126699-004-4DF6AC35/performance.jpg');
+                                height:180px; background-size:cover; border-radius:10px;">
+                    </div>
+                    <h3 class="temple-title mt-3">Classical Dance Traditions</h3>
+                    <p class="temple-description">
+                        Bharatanatyam, Kathak, Kuchipudi — divine storytelling through art.
+                    </p>
+                    <button class="read-more-btn mt-auto" data-bs-toggle="modal" data-bs-target="#danceModal">Read More →</button>
+                </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="col-lg-4 col-md-6 scroll-right">
+                <div class="temple-card h-100" style="padding:1.2rem;">
+                    <div class="temple-image"
+                         style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/8/8f/Carnatic_music.jpg');
+                                height:180px; background-size:cover; border-radius:10px;">
+                    </div>
+                    <h3 class="temple-title mt-3">Vedic Music & Chanting</h3>
+                    <p class="temple-description">
+                        Mantras, bhajans, Carnatic music — sacred vibrations for the soul.
+                    </p>
+                    <button class="read-more-btn mt-auto" data-bs-toggle="modal" data-bs-target="#musicModal">Read More →</button>
+                </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="col-lg-4 col-md-6 scroll-left">
+                <div class="temple-card h-100" style="padding:1.2rem;">
+                    <div class="temple-image"
+                         style="background-image:url('https://i0.wp.com/corrianderleaf.com/wp-content/uploads/2024/03/Indian-Food-Culture-Continues-to-Captivate-the-World.png?fit=750%2C450&ssl=1');
+                                height:180px; background-size:cover; border-radius:10px;">
+                    </div>
+                    <h3 class="temple-title mt-3">Traditional Indian Foods</h3>
+                    <p class="temple-description">
+                        Sattvic foods, prasadam, ancient Ayurvedic nourishment.
+                    </p>
+                    <button class="read-more-btn mt-auto" data-bs-toggle="modal" data-bs-target="#foodModal">Read More →</button>
+                </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="col-lg-4 col-md-6 scroll-animate">
+                <div class="temple-card h-100" style="padding:1.2rem;">
+                    <div class="temple-image"
+                         style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/6/6a/Indian_handicrafts.jpg');
+                                height:180px; background-size:cover; border-radius:10px;">
+                    </div>
+                    <h3 class="temple-title mt-3">Indian Handicrafts</h3>
+                    <p class="temple-description">
+                        Woodwork, pottery, carvings — Bharat's artistic heritage preserved.
+                    </p>
+                    <button class="read-more-btn mt-auto" data-bs-toggle="modal" data-bs-target="#handicraftModal">Read More →</button>
+                </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="col-lg-4 col-md-6 scroll-right">
+                <div class="temple-card h-100" style="padding:1.2rem;">
+                    <div class="temple-image"
+                         style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/4/43/Hindu_ritual.jpg');
+                                height:180px; background-size:cover; border-radius:10px;">
+                    </div>
+                    <h3 class="temple-title mt-3">Sacred Rituals & Traditions</h3>
+                    <p class="temple-description">
+                        Yajnas, pujas, sandhya practices connecting life with divinity.
+                    </p>
+                    <button class="read-more-btn mt-auto" data-bs-toggle="modal" data-bs-target="#ritualModal">Read More →</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="culture.html" class="explore-btn">🎭 Explore Indian Culture →</a>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+
+<!-- Modals -->
+<div class="modal fade" id="festivalModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content rounded-4 shadow-lg">
+            <div class="modal-header" style="background:#FDC360;">
+                <h5 class="modal-title text-dark">Hindu Festivals</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <img class="img-fluid rounded mb-3" src="https://www.culturalchronicles.com/wp-content/uploads/2024/07/compress_diwali_2022_reasons.webp" alt="Festivals">
+                <p style="line-height:1.7; color:#444;">Diwali celebrates light overcoming darkness, Holi unity and joy, Pongal gratitude toward nature, and Navaratri the power of the Divine Feminine.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-warning" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="danceModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content rounded-4 shadow-lg">
+            <div class="modal-header" style="background:#FDC360;">
+                <h5 class="modal-title text-dark">Classical Dance Traditions</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <img class="img-fluid rounded mb-3" src="https://upload.wikimedia.org/wikipedia/commons/a/a1/Kathakali_Performance.jpg" alt="Dance">
+                <p style="line-height:1.7; color:#444;">Rooted in the Natya Shastra, forms like Bharatanatyam, Kathak, Kuchipudi, Kathakali and Odissi preserve divine stories through movement and rhythm.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-warning" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="musicModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content rounded-4 shadow-lg">
+            <div class="modal-header" style="background:#FDC360;">
+                <h5 class="modal-title text-dark">Vedic Music & Chanting</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <img class="img-fluid rounded mb-3" src="https://upload.wikimedia.org/wikipedia/commons/8/8f/Carnatic_music.jpg" alt="Music">
+                <p style="line-height:1.7; color:#444;">Vedic chanting and classical music (Carnatic/Hindustani) reflect centuries of devotion through swaras, ragas and taal.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-warning" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="foodModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content rounded-4 shadow-lg">
+            <div class="modal-header" style="background:#FDC360;">
+                <h5 class="modal-title text-dark">Traditional Indian Foods</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <img class="img-fluid rounded mb-3" src="https://upload.wikimedia.org/wikipedia/commons/4/45/South_Indian_Banana_leaf_meal.jpg" alt="Food">
+                <p style="line-height:1.7; color:#444;">Temple prasadam, banana-leaf meals, ghee, jaggery, curd, and spices reflect Ayurveda’s balance of sattvic, rajasic, and tamasic qualities.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-warning" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Target audience -->
+<section id="target" class="temple-section scroll-animate sanskrit-bg" style="margin-top:4rem;">
+    <div class="container">
+        <h2 class="section-title scroll-left">Who We Serve</h2>
+        <p class="text-center mb-5 scroll-animate" style="color:#666; font-size:1.1rem;">For students, researchers, and devotees seeking cultural wisdom and spiritual clarity.</p>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6 scroll-animate">
+                <div class="temple-card" style="padding:1.8rem;">
+                    <div class="dharma-icon text-center">🎓</div>
+                    <h4 class="text-center" style="color:#8B4513; font-size:1.3rem;">Students & Youth</h4>
+                    <p class="text-center" style="font-size:1rem; color:#555;">Rediscover culture, philosophy, yoga, meditation and values-based living with structured, friendly content.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 scroll-left">
+                <div class="temple-card" style="padding:1.8rem;">
+                    <div class="dharma-icon text-center">📚</div>
+                    <h4 class="text-center" style="color:#8B4513; font-size:1.3rem;">Researchers & Educators</h4>
+                    <p class="text-center" style="font-size:1rem; color:#555;">Authentic references on philosophy, scriptures, temple architecture, rituals, traditions, and practices.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 scroll-right">
+                <div class="temple-card" style="padding:1.8rem;">
+                    <div class="dharma-icon text-center">🙏</div>
+                    <h4 class="text-center" style="color:#8B4513; font-size:1.3rem;">Devotees & Practitioners</h4>
+                    <p class="text-center" style="font-size:1rem; color:#555;">Simple explanations, guided scriptures, mantras, and insights for bhakti, yoga, and Vedic traditions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Learning path -->
+<section id="learning-path" class="temple-section scroll-animate sanskrit-bg" style="padding-top:4rem;">
+    <div class="container">
+        <h2 class="section-title scroll-left">Path of Sacred Learning</h2>
+        <p class="text-center mb-4 scroll-animate" style="color:#666; font-size:1.1rem;">The journey of knowledge is the journey from the outer world to the inner Self.</p>
+
+        <div class="row g-4 align-items-stretch">
+            <div class="col-lg-4 scroll-left">
+                <div class="temple-card text-center" style="padding:1.8rem;">
+                    <img src="https://vedicologyindia.com/wp-content/uploads/2021/02/chanting-mantras.jpg"
+                         class="breathing-image"
+                         style="width:140px; height:140px; object-fit:cover; border-radius:50%; margin-bottom:1.2rem; border:4px solid rgba(255,200,120,0.8);"
+                         alt="Shraddha">
+
+                    <h3 style="color:#FF6B35;">Step 1 — Shraddha</h3>
+                    <p style="color:#777;">Faith is the first lamp that lights the path.</p>
+                    <ul style="text-align:left; color:#555; padding-left:15px;">
+                        <li>Learn simple mantras</li>
+                        <li>Listen to devotional stories</li>
+                        <li>Practice gratitude daily</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-4 scroll-animate">
+                <div class="temple-card text-center" style="padding:1.8rem;">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKaZLsQXODRma8WPw6TUnggKUeOoJhVuzyTg&s"
+                         class="breathing-image"
+                         style="width:140px; height:140px; object-fit:cover; border-radius:50%; margin-bottom:1.2rem; border:4px solid rgba(255,200,120,0.8);"
+                         alt="Shraddha">
+                    <h3 style="color:#FF6B35;">Step 2 — Viveka</h3>
+                    <p style="color:#777;">Understanding reveals the inner light.</p>
+                    <ul style="text-align:left; color:#555; padding-left:15px;">
+                        <li>Study the Bhagavad Gita</li>
+                        <li>Practice meditation and silence</li>
+                        <li>Observe Dharma in daily life</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-4 scroll-right">
+                <div class="temple-card text-center" style="padding:1.8rem;">
+                    <img src="https://hindumirror.com/wp-content/uploads/2025/11/atman-and-brahman-meaning-hinduism.webp"
+                         class="breathing-image"
+                         style="width:140px; height:140px; object-fit:cover; border-radius:50%; margin-bottom:1.2rem; border:4px solid rgba(255,200,120,0.8);"
+                         alt="Shraddha">
+                    <h3 style="color:#FF6B35;">Step 3 — Jnana</h3>
+                    <p style="color:#777;">The seeker realizes the Divine within.</p>
+                    <ul style="text-align:left; color:#555; padding-left:15px;">
+                        <li>Contemplate the Upanishads</li>
+                        <li>Recognize the Atman as eternal</li>
+                        <li>Live in constant remembrance</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="text-center mt-5">
+        <a href="learning-path.html" class="explore-btn">📚 Explore Complete Learning Path →</a>
+    </div>
+</section>
+
+
+
+
+<!-- Daily practice -->
+<section id="daily-practice" class="temple-section scroll-animate" style="background:linear-gradient(135deg,#FFF8EA,#FFE5C3); padding:4rem 0; margin:4rem 0;">
+    <div class="container">
+        <h2 class="section-title scroll-left">Daily Spiritual Practices</h2>
+        <p class="text-center mb-5" style="color:#666; font-size:1.1rem;">Even a small daily step towards the Divine brings great inner peace.</p>
+
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6 scroll-left">
+                <div class="temple-card h-100 d-flex flex-column justify-content-center text-center p-4">
+                    <div style="font-size:2.2rem;">🌅</div>
+                    <h5 class="mt-3" style="color:#8B4513; font-weight:600;">Brahma Muhurta</h5>
+                    <p style="color:#555; font-size:.95rem;">Sit in silence at dawn and welcome the Divine presence.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 scroll-animate">
+                <div class="temple-card h-100 d-flex flex-column justify-content-center text-center p-4">
+                    <div style="font-size:2.2rem;">📿</div>
+                    <h5 class="mt-3" style="color:#8B4513; font-weight:600;">Japa Meditation</h5>
+                    <p style="color:#555; font-size:.95rem;">Chant with devotion; let the mantra flow with your breath.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 scroll-animate">
+                <div class="temple-card h-100 d-flex flex-column justify-content-center text-center p-4">
+                    <div style="font-size:2.2rem;">📖</div>
+                    <h5 class="mt-3" style="color:#8B4513; font-weight:600;">Scripture Reflection</h5>
+                    <p style="color:#555; font-size:.95rem;">A single sacred verse can nourish the heart.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 scroll-right">
+                <div class="temple-card h-100 d-flex flex-column justify-content-center text-center p-4">
+                    <div style="font-size:2.2rem;">🌙</div>
+                    <h5 class="mt-3" style="color:#8B4513; font-weight:600;">Night Gratitude</h5>
+                    <p style="color:#555; font-size:.95rem;">Offer all actions of the day back to the Divine with thanks.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="text-center mt-5">
+        <a href="daily-practice.html" class="explore-btn">🕯️ Explore Daily Practices →</a>
+    </div>
+</section>
+
+
+
+<section id="community" class="temple-section scroll-animate" style="padding:4rem 0;">
+    <div class="container text-center">
+
+        <h2 class="section-title scroll-left">Join Our Community</h2>
+        <p style="color:#666; font-size:1.1rem;">
+            Be a part of satsang, devotion, and cultural revival.
+        </p>
+
+        <div class="row g-4 mt-3">
+
+            <div class="col-md-4 scroll-left">
+                <div class="temple-card p-4">
+                    <div style="font-size:2.5rem;">📿</div>
+                    <h4 class="mt-3" style="color:#8B4513;">Daily Chant Circle</h4>
+                    <p>Join online chanting groups & learn pronunciation correctly.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 scroll-animate">
+                <div class="temple-card p-4">
+                    <div style="font-size:2.5rem;">🎤</div>
+                    <h4 class="mt-3" style="color:#8B4513;">Bhajan Events</h4>
+                    <p>Participate in devotional singing gatherings & temple akhand bhajans.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 scroll-right">
+                <div class="temple-card p-4">
+                    <div style="font-size:2.5rem;">🤝</div>
+                    <h4 class="mt-3" style="color:#8B4513;">Volunteer Seva</h4>
+                    <p>Serve temples, culture drives, & digital heritage preservation.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- Impact -->
+<section id="impact" class="temple-section scroll-animate" style="margin-top:4rem;">
+    <div class="container">
+        <h2 class="section-title scroll-left">Our Impact</h2>
+        <p class="text-center mb-5 scroll-animate" style="color:#666; font-size:1.1rem;">Reaching thousands every day with wisdom, culture and spirituality.</p>
+
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6 scroll-animate">
+                <div class="temple-card text-center" style="padding:2rem;">
+                    <div class="dharma-icon">👥</div>
+                    <h3 class="impact-number" data-target="150000">0</h3>
+                    <p style="font-size:1rem; color:#8B4513;">Active Users</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 scroll-left">
+                <div class="temple-card text-center" style="padding:2rem;">
+                    <div class="dharma-icon">📱</div>
+                    <h3 class="impact-number" data-target="85000">0</h3>
+                    <p style="font-size:1rem; color:#8B4513;">App Downloads</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 scroll-right">
+                <div class="temple-card text-center" style="padding:2rem;">
+                    <div class="dharma-icon">📘</div>
+                    <h3 class="impact-number" data-target="43000">0</h3>
+                    <p style="font-size:1rem; color:#8B4513;">Courses Completed</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 scroll-animate">
+                <div class="temple-card text-center" style="padding:2rem;">
+                    <div class="dharma-icon">🌍</div>
+                    <h3 class="impact-number" data-target="12000">0</h3>
+                    <p style="font-size:1rem; color:#8B4513;">Daily Visitors</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- About -->
+<section id="about" class="temple-section scroll-animate">
+    <div class="container">
+        <h2 class="section-title scroll-left">About Us</h2>
+        <p class="text-center mb-4 scroll-animate" style="color:#666; font-size:1.1rem;">Preserving the timeless wisdom of Bharat and bringing ancient knowledge into modern lives.</p>
+
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6 scroll-left">
+                <img src="https://tirumalatirupatiyatra.in/wp-content/uploads/2024/01/Sanatana-Dharma.jpg" style="width:100%; border-radius:15px; box-shadow:0 8px 25px rgba(0,0,0,.15);" alt="Sanatana Dharma">
+            </div>
+
+            <div class="col-lg-6 scroll-right">
+                <div style="background:#fff; padding:2rem; border-radius:15px; border-left:6px solid #FF6B35; box-shadow:0 8px 30px rgba(0,0,0,.1);">
+                    <h3 style="color:#8B4513; font-weight:700;">Our Mission</h3>
+                    <p style="font-size:1rem; color:#444; line-height:1.8;">We revive India’s spiritual heritage by providing truthful, accessible, and beautifully designed knowledge about scriptures, culture, temples, and values.</p>
+
+                    <h4 style="color:#FF6B35; font-weight:600;">Our Vision</h4>
+                    <p style="font-size:1rem; color:#444; line-height:1.7;">An ecosystem where every child, youth, and elder learns and lives according to Dharma — truth, compassion, discipline, devotion, and self-realization.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="temple-section scroll-animate" style="padding:4rem 0;">
+    <div class="container text-center">
+
+        <h2 class="section-title scroll-left">Reach Out to Us</h2>
+        <p style="color:#666; font-size:1.1rem;">We would love to hear from you.</p>
+
+        <form class="mx-auto" style="max-width:600px; margin-top:2rem;">
+            <input class="form-control mb-3" type="text" placeholder="Your Name" required>
+            <input class="form-control mb-3" type="email" placeholder="Your Email" required>
+            <textarea class="form-control mb-3" rows="4" placeholder="Your Message"></textarea>
+            <button class="cta-button" type="submit">Send Message</button>
+        </form>
+
+    </div>
+</section>
+
+<!-- Particles -->
+<div class="particles" aria-hidden="true">
+    <div class="particle" style="left:10%; animation-delay:0s; animation-duration:10s;"></div>
+    <div class="particle" style="left:30%; animation-delay:2s; animation-duration:12s;"></div>
+    <div class="particle" style="left:50%; animation-delay:4s; animation-duration:14s;"></div>
+    <div class="particle" style="left:70%; animation-delay:1s; animation-duration:11s;"></div>
+    <div class="particle" style="left:90%; animation-delay:3s; animation-duration:13s;"></div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <p>🕉 Sanatana Vani - सनातन वाणी</p>
+    <p>A Cultural Preservation Initiative | Not for Profit, But for Purpose</p>
+    <p style="margin-top:1rem; font-size:.9rem;">© 2025 | Made with devotion for our eternal heritage</p>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+
+    const token = localStorage.getItem("jwtToken");
+if (!token) {
+    window.location.href = "/index.html";
+}
+
+   // Preload via JS as well (extra safety on some browsers)
+   ["https://upload.wikimedia.org/wikipedia/commons/8/8e/Om_symbol.svg",
+    "https://upload.wikimedia.org/wikipedia/commons/2/28/Swastika_%28Hinduism%29.svg",
+    "https://upload.wikimedia.org/wikipedia/commons/6/6a/Trishul_symbol.svg",
+    "https://upload.wikimedia.org/wikipedia/commons/9/99/Sacred_Lotus.svg"
+   ].forEach(src => { const img = new Image(); img.src = src; });
+
+   // Reveal-on-scroll
+   document.addEventListener("DOMContentLoaded", () => {
+     const items = document.querySelectorAll(".scroll-animate, .scroll-left, .scroll-right");
+     const observer = new IntersectionObserver(entries=>{
+       entries.forEach(entry=>{
+         if(entry.isIntersecting){ entry.target.classList.add("visible"); }
+       });
+     }, {threshold: .2});
+     items.forEach(item=>observer.observe(item));
+   });
+
+   // Smooth scrolling for nav links
+   document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+     anchor.addEventListener('click', function(e){
+       const href = this.getAttribute('href');
+       if(href && href.startsWith('#')){
+         e.preventDefault();
+         const target = document.querySelector(href);
+         if(target){ target.scrollIntoView({behavior:'smooth', block:'start'}); }
+       }
+     });
+   });
+
+    function logout() {
+    localStorage.removeItem("jwtToken");
+    localStorage.removeItem("currentUser");
+    window.location.href = "/index.html";
+}
+</script>
+</body>
+</html>
