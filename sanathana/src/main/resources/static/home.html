@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Sanatana Vani - Our Eternal Heritage</title>
+    <title>Swadharma Setu - Our Eternal Heritage</title>
 
     <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
@@ -18,59 +19,83 @@
         * { margin:0; padding:0; box-sizing:border-box; }
 
         body{
-          font-family:'Georgia','Times New Roman',serif;
-          color:#333; line-height:1.6;
-          background:linear-gradient(135deg,#FDC360 0%,#FFEAA7 25%,#FFF 50%,#FFEAA7 75%,#FDC360 100%);
-          background-attachment:fixed; overflow-x:hidden;
+            font-family:'Georgia','Times New Roman',serif;
+            color:#333; line-height:1.6;
+            background:linear-gradient(135deg,#FDC360 0%,#FFEAA7 25%,#FFF 50%,#FFEAA7 75%,#FDC360 100%);
+            background-attachment:fixed; overflow-x:hidden;
         }
 
         /* Header */
         header{
-          background:linear-gradient(135deg,rgba(253,195,96,.95) 0%,rgba(255,234,167,.95) 50%,rgba(253,195,96,.95) 100%);
-          padding:1rem 0; box-shadow:0 4px 20px rgba(139,69,19,.2);
-          position:sticky; top:0; z-index:1000; backdrop-filter:blur(10px);
+            background:linear-gradient(135deg,rgba(253,195,96,.95) 0%,rgba(255,234,167,.95) 50%,rgba(253,195,96,.95) 100%);
+            padding:1rem 0; box-shadow:0 4px 20px rgba(139,69,19,.2);
+            position:sticky; top:0; z-index:1000; backdrop-filter:blur(10px);
         }
         .navbar{ padding:.5rem 2rem; }
         .logo{ display:flex; align-items:center; gap:1rem; }
-        .logo-icon{ font-size:2.5rem; filter:drop-shadow(2px 2px 4px rgba(0,0,0,.2)); }
         .logo-text h1{ color:#8B4513; font-size:1.8rem; font-weight:700; margin:0; text-shadow:2px 2px 4px rgba(255,255,255,.5); }
         .logo-text p{ color:#D2691E; font-size:.9rem; font-style:italic; margin:0; }
         .navbar-nav .nav-link{
-          color:#8B4513 !important; font-weight:600; padding:.5rem 1.2rem !important; margin:0 .3rem;
-          border-radius:8px; transition:all .3s; font-size:1.05rem;
+            color:#8B4513 !important; font-weight:600; padding:.5rem 1.2rem !important; margin:0 .3rem;
+            border-radius:8px; transition:all .3s; font-size:1.05rem;
         }
         .navbar-nav .nav-link:hover{ background:rgba(139,69,19,.1); transform:translateY(-2px); }
         .dropdown-menu{
-          background:linear-gradient(135deg,#FFF 0%,#FFF8DC 100%);
-          border:2px solid #FDC360; border-radius:15px; box-shadow:0 10px 30px rgba(0,0,0,.2); padding:.5rem;
+            background:linear-gradient(135deg,#FFF 0%,#FFF8DC 100%);
+            border:2px solid #FDC360; border-radius:15px; box-shadow:0 10px 30px rgba(0,0,0,.2); padding:.5rem;
         }
         .dropdown-item{ color:#8B4513; padding:.8rem 1.2rem; border-radius:10px; transition:all .3s; font-weight:500; }
         .dropdown-item:hover{ background:linear-gradient(135deg,#FDC360,#FFE4B5); color:#8B4513; transform:translateX(5px); }
         .navbar-toggler{ border-color:#8B4513; }
         .navbar-toggler-icon{
-          background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(139, 69, 19, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+            background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(139, 69, 19, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* ===== NESTED DROPDOWN (Shaivas / Vaishnavas) ===== */
+        .dropdown-submenu {
+            position: relative;
+        }
+
+        /* Only slide sideways on desktop, stack normally on mobile */
+        @media (min-width: 992px){
+            .dropdown-menu .dropdown-submenu > .dropdown-menu {
+                top: 0;
+                left: 100%;
+                margin-left: .25rem;
+                margin-top: -.25rem;
+                border-radius: 12px;
+                border: 2px solid #FDC360;
+                background: linear-gradient(135deg,#FFF,#FFF8DC);
+            }
+        }
+
+        .dropdown-submenu > a::after {
+            content: "▶";
+            float: right;
+            margin-top: 4px;
+            font-size: .7rem;
         }
 
         /* HERO */
         .hero{
-          position:relative; min-height:500px; display:flex; align-items:center; justify-content:center;
-          text-align:center; padding:4rem 2rem; color:#fff; overflow:hidden;
-          background:linear-gradient(135deg,#FF6B35 0%, #FDC360 50%, #FF8C42 100%);
-          isolation:isolate; /* keep mix-blend effects contained */
+            position:relative; min-height:500px; display:flex; align-items:center; justify-content:center;
+            text-align:center; padding:4rem 2rem; color:#fff; overflow:hidden;
+            background:linear-gradient(135deg,#FF6B35 0%, #FDC360 50%, #FF8C42 100%);
+            isolation:isolate;
         }
 
         /* Symbol cycle (4 images cross-fading with pop) */
         .hero .symbol-layer{
-          position:absolute; inset:0; z-index:1; pointer-events:none;
-          display:grid; place-items:center;
+            position:absolute; inset:0; z-index:1; pointer-events:none;
+            display:grid; place-items:center;
         }
         .hero .symbol{
-          position:absolute; width:260px; height:260px;
-          background-repeat:no-repeat; background-position:center; background-size:contain;
-          opacity:.0; transform:scale(.9);
-          filter:drop-shadow(0 0 18px rgba(255,255,255,.35));
-          animation:cycle 16s infinite ease-in-out;
-          mix-blend-mode:screen; /* gentle glow on gradients */
+            position:absolute; width:260px; height:260px;
+            background-repeat:no-repeat; background-position:center; background-size:contain;
+            opacity:.0; transform:scale(.9);
+            filter:drop-shadow(0 0 18px rgba(255,255,255,.35));
+            animation:cycle 16s infinite ease-in-out;
+            mix-blend-mode:screen;
         }
         .hero .symbol:nth-child(1){ animation-delay:0s;    background-image:url("https://upload.wikimedia.org/wikipedia/commons/8/8e/Om_symbol.svg"); }
         .hero .symbol:nth-child(2){ animation-delay:4s;    background-image:url("https://upload.wikimedia.org/wikipedia/commons/2/28/Swastika_%28Hinduism%29.svg"); }
@@ -78,152 +103,112 @@
         .hero .symbol:nth-child(4){ animation-delay:12s;   background-image:url("https://upload.wikimedia.org/wikipedia/commons/9/99/Sacred_Lotus.svg"); }
 
         @keyframes cycle{
-          0%   { opacity:0;   transform:scale(.9);  }
-          8%   { opacity:.22; transform:scale(1.08);}
-          16%  { opacity:.30; transform:scale(1.16);}
-          22%  { opacity:.22; transform:scale(1.08);}
-          25%  { opacity:0;   transform:scale(.95);}
-          100% { opacity:0;   transform:scale(.95);}
+            0%   { opacity:0;   transform:scale(.9);  }
+            8%   { opacity:.22; transform:scale(1.08);}
+            16%  { opacity:.30; transform:scale(1.16);}
+            22%  { opacity:.22; transform:scale(1.08);}
+            25%  { opacity:0;   transform:scale(.95);}
+            100% { opacity:0;   transform:scale(.95);}
         }
 
         .hero-content{ position:relative; z-index:2; }
         .hero h2{
-          font-size:3.2rem; margin-bottom:1rem; text-shadow:0 0 20px rgba(0,0,0,.6); animation:fadeInDown 1s both;
+            font-size:3.2rem; margin-bottom:1rem; text-shadow:0 0 20px rgba(0,0,0,.6); animation:fadeInDown 1s both;
         }
         .hero p{
-          font-size:1.4rem; margin-bottom:2rem; text-shadow:0 0 15px rgba(0,0,0,.5); animation:fadeInUp 1s both .15s;
+            font-size:1.4rem; margin-bottom:2rem; text-shadow:0 0 15px rgba(0,0,0,.5); animation:fadeInUp 1s both .15s;
         }
-        /* Floating Sacred Symbols (Multi-Layer Fade + Drift) */
-.hero-symbols {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    overflow: hidden;
-}
 
-/* Each symbol layer */
-.hero-symbol {
-    position: absolute;
-    font-size: 14rem;
-    opacity: 0;
-    filter: blur(1px);
-    animation: drift 16s infinite linear, fadeCycle 12s infinite ease-in-out;
-}
+        /* Floating Sanskrit symbol bg */
+        .hero-symbols {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .hero-symbol {
+            position: absolute;
+            font-size: 14rem;
+            opacity: 0;
+            filter: blur(1px);
+            animation: drift 16s infinite linear, fadeCycle 12s infinite ease-in-out;
+        }
+        @keyframes drift {
+            0%   { transform: translate(-8%, -8%) rotate(0deg); }
+            50%  { transform: translate(8%, 8%) rotate(8deg); }
+            100% { transform: translate(-8%, -8%) rotate(0deg); }
+        }
+        @keyframes fadeCycle {
+            0%, 10%   { opacity: 0; }
+            20%, 30%  { opacity: 0.18; }
+            40%, 100% { opacity: 0; }
+        }
 
-/* Drift Motion */
-@keyframes drift {
-    0%   { transform: translate(-8%, -8%) rotate(0deg); }
-    50%  { transform: translate(8%, 8%) rotate(8deg); }
-    100% { transform: translate(-8%, -8%) rotate(0deg); }
-}
-
-/* Fade Sequence (Each layer times differently) */
-@keyframes fadeCycle {
-    0%, 10%   { opacity: 0; }
-    20%, 30%  { opacity: 0.18; }
-    40%, 100% { opacity: 0; }
-}
-
-/* Ensure hero text stays above background */
-.hero-content {
-    position: relative;
-    z-index: 10;
-}
-
-
-/* Drift Movement */
-@keyframes drift {
-    0%   { transform: translate(-8%, -8%) rotate(0deg); }
-    50%  { transform: translate(8%, 8%) rotate(8deg); }
-    100% { transform: translate(-8%, -8%) rotate(0deg); }
-}
-
-/* Fade Sequence (Each layer times differently) */
-@keyframes fadeCycle {
-    0%, 10%   { opacity: 0; }
-    20%, 30%  { opacity: 0.18; }
-    40%, 100% { opacity: 0; }
-}
-
-/* Ensure hero text stays above background */
-.hero-content {
-    position: relative;
-    z-index: 10;
-}
-
-/* Fade / Pop Between Symbols */
-@keyframes fadeSymbols {
-    0%,20% { opacity: 0.12; content: "🕉"; }
-    25%,40% { opacity: 0.12; content: "卐"; }
-    45%,60% { opacity: 0.12; content: "🔱"; }
-    65%,80% { opacity: 0.12; content: "🌸"; }
-    85%,100% { opacity: 0.12; content: "🙏"; }
-}
-
-/* Ensure hero text stays on top */
-.hero-content {
-    position: relative;
-    z-index: 10;
-}
-
+        @keyframes fadeSymbols {
+            0%,20% { opacity: 0.12; content: "🕉"; }
+            25%,40% { opacity: 0.12; content: "卐"; }
+            45%,60% { opacity: 0.12; content: "🔱"; }
+            65%,80% { opacity: 0.12; content: "🌸"; }
+            85%,100% { opacity: 0.12; content: "🙏"; }
+        }
 
         @keyframes fadeInDown{ from{ opacity:0; transform:translateY(-30px);} to{ opacity:1; transform:translateY(0);} }
         @keyframes fadeInUp{ from{ opacity:0; transform:translateY(30px);} to{ opacity:1; transform:translateY(0);} }
 
         .cta-button{
-          background:linear-gradient(135deg,#FF6B35,#FF8C42); color:#fff; padding:1.1rem 2.2rem;
-          border:none; border-radius:50px; font-size:1.1rem; font-weight:700; cursor:pointer;
-          box-shadow:0 6px 20px rgba(255,107,53,.4); transition:all .35s; position:relative; overflow:hidden;
+            background:linear-gradient(135deg,#FF6B35,#FF8C42); color:#fff; padding:1.1rem 2.2rem;
+            border:none; border-radius:50px; font-size:1.1rem; font-weight:700; cursor:pointer;
+            box-shadow:0 6px 20px rgba(255,107,53,.4); transition:all .35s; position:relative; overflow:hidden;
         }
         .cta-button::before{
-          content:""; position:absolute; top:50%; left:50%; width:0; height:0; border-radius:50%;
-          background:rgba(255,255,255,.32); transform:translate(-50%,-50%); transition:width .6s, height .6s;
+            content:""; position:absolute; top:50%; left:50%; width:0; height:0; border-radius:50%;
+            background:rgba(255,255,255,.32); transform:translate(-50%,-50%); transition:width .6s, height .6s;
         }
         .cta-button:hover::before{ width:420px; height:420px; }
         .cta-button:hover{ transform:translateY(-4px) scale(1.03); box-shadow:0 12px 36px rgba(255,107,53,.55); }
 
         /* Sections */
         .dharma-section{
-          padding:3rem 0;
-          background:linear-gradient(135deg,rgba(253,195,96,.3) 0%, rgba(255,255,255,.9) 50%, rgba(253,195,96,.3) 100%);
-          position:relative; overflow:hidden;
+            padding:3rem 0;
+            background:linear-gradient(135deg,rgba(253,195,96,.3) 0%, rgba(255,255,255,.9) 50%, rgba(253,195,96,.3) 100%);
+            position:relative; overflow:hidden;
         }
         .dharma-section::before,
         .dharma-section::after{
-          content:'🕉'; position:absolute; font-size:20rem; opacity:.05;
+            content:'🕉'; position:absolute; font-size:20rem; opacity:.05;
         }
         .dharma-section::before{ top:-80px; right:-80px; transform:rotate(15deg); }
         .dharma-section::after{ bottom:-80px; left:-80px; transform:rotate(-15deg); }
 
         .section-title{
-          text-align:center; font-size:2.4rem; color:#8B4513; margin-bottom:1rem;
-          text-shadow:0 0 12px rgba(255,185,80,.5); position:relative; animation:slideIn 1s both;
+            text-align:center; font-size:2.4rem; color:#8B4513; margin-bottom:1rem;
+            text-shadow:0 0 12px rgba(255,185,80,.5); position:relative; animation:slideIn 1s both;
         }
         .section-title::after{
-          content:""; display:block; width:120px; height:3px;
-          background:linear-gradient(90deg,#FF6B35,#FDC360,#FF6B35);
-          margin:1rem auto; border-radius:2px; animation:expandWidth 1s both;
+            content:""; display:block; width:120px; height:3px;
+            background:linear-gradient(90deg,#FF6B35,#FDC360,#FF6B35);
+            margin:1rem auto; border-radius:2px; animation:expandWidth 1s both;
         }
         @keyframes slideIn{ from{opacity:0; transform:translateX(-50px);} to{opacity:1; transform:translateX(0);} }
         @keyframes expandWidth{ from{width:0;} to{width:120px;} }
 
         .dharma-content{ max-width:1100px; margin:0 auto; }
         .dharma-intro{
-          text-align:center; font-size:1.05rem; color:#555; line-height:1.8; margin-bottom:2rem; padding:1.5rem;
-          background:rgba(255,255,255,.86); border-radius:15px; box-shadow:0 8px 25px rgba(0,0,0,.08);
-          border-left:4px solid #FF6B35; animation:fadeIn 1.2s both;
+            text-align:center; font-size:1.05rem; color:#555; line-height:1.8; margin-bottom:2rem; padding:1.5rem;
+            background:rgba(255,255,255,.86); border-radius:15px; box-shadow:0 8px 25px rgba(0,0,0,.08);
+            border-left:4px solid #FF6B35; animation:fadeIn 1.2s both;
         }
         @keyframes fadeIn{ from{opacity:0;} to{opacity:1;} }
 
         .dharma-cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; margin-top:2rem; }
         .dharma-card{
-          background:#fff; padding:1.8rem; border-radius:15px; box-shadow:0 8px 30px rgba(0,0,0,.08);
-          transition:all .4s cubic-bezier(.175,.885,.32,1.275); position:relative; overflow:hidden; border-top:4px solid #FF6B35;
+            background:#fff; padding:1.8rem; border-radius:15px; box-shadow:0 8px 30px rgba(0,0,0,.08);
+            transition:all .4s cubic-bezier(.175,.885,.32,1.275); position:relative; overflow:hidden; border-top:4px solid #FF6B35;
         }
         .dharma-card::before{
-          content:""; position:absolute; top:0; left:-100%; width:100%; height:100%;
-          background:linear-gradient(90deg,transparent,rgba(253,195,96,.25),transparent); transition:left .6s;
+            content:""; position:absolute; top:0; left:-100%; width:100%; height:100%;
+            background:linear-gradient(90deg,transparent,rgba(253,195,96,.25),transparent); transition:left .6s;
         }
         .dharma-card:hover::before{ left:100%; }
         .dharma-card:hover{ transform:translateY(-8px) scale(1.02); box-shadow:0 15px 45px rgba(253,195,96,.35); }
@@ -233,40 +218,166 @@
         .dharma-card p{ color:#666; font-size:.95rem; line-height:1.7; }
 
         .dharma-quote{
-          text-align:center; font-size:1.2rem; color:#8B4513; font-style:italic; margin-top:2rem; padding:1.2rem;
-          background:linear-gradient(135deg,#FFE4B5,#FFF8DC); border-radius:15px; border:3px solid #FDC360;
-          box-shadow:0 8px 25px rgba(0,0,0,.08);
+            text-align:center; font-size:1.2rem; color:#8B4513; font-style:italic; margin-top:2rem; padding:1.2rem;
+            background:linear-gradient(135deg,#FFE4B5,#FFF8DC); border-radius:15px; border:3px solid #FDC360;
+            box-shadow:0 8px 25px rgba(0,0,0,.08);
         }
 
         .temple-section{
-          padding:3rem 0;
-          background:linear-gradient(135deg,rgba(253,195,96,.3) 0%, rgba(255,255,255,.9) 50%, rgba(253,195,96,.3) 100%);
+            padding:3rem 0;
+            background:linear-gradient(135deg,rgba(253,195,96,.3) 0%, rgba(255,255,255,.9) 50%, rgba(253,195,96,.3) 100%);
         }
         .temple-card{
-          background:#fff; padding:1.8rem; border-radius:15px; box-shadow:0 8px 30px rgba(0,0,0,.08);
-          transition:all .4s cubic-bezier(.175,.885,.32,1.275); position:relative; overflow:hidden; border-top:4px solid #FF6B35;
+            background:#fff; padding:1.8rem; border-radius:15px; box-shadow:0 8px 30px rgba(0,0,0,.08);
+            transition:all .4s cubic-bezier(.175,.885,.32,1.275); position:relative; overflow:hidden; border-top:4px solid #FF6B35;
         }
         .temple-card::before{ content:""; position:absolute; top:0; left:-100%; width:100%; height:100%;
-          background:linear-gradient(90deg,transparent,rgba(253,195,96,.25),transparent); transition:left .6s; }
+            background:linear-gradient(90deg,transparent,rgba(253,195,96,.25),transparent); transition:left .6s; }
         .temple-card:hover::before{ left:100%; }
         .temple-card:hover{ transform:translateY(-8px) scale(1.02); box-shadow:0 15px 45px rgba(253,195,96,.35); }
         .temple-title{ color:#8B4513; font-size:1.5rem; margin-bottom:.5rem; font-weight:700; }
         .temple-location{ color:#FF6B35; font-size:.95rem; margin-bottom:.8rem; display:flex; align-items:center; gap:.5rem; }
         .temple-description{ color:#666; font-size:.95rem; line-height:1.7; }
         .read-more-btn{
-          display:inline-block; background:linear-gradient(135deg,#FF6B35,#FDC360); color:#fff !important; padding:10px 20px;
-          font-size:1rem; font-weight:700; border:none; border-radius:10px; cursor:pointer; transition:all .3s ease;
-          box-shadow:0 6px 12px rgba(255,107,53,.3);
+            display:inline-block; background:linear-gradient(135deg,#FF6B35,#FDC360); color:#fff !important; padding:10px 20px;
+            font-size:1rem; font-weight:700; border:none; border-radius:10px; cursor:pointer; transition:all .3s ease;
+            box-shadow:0 6px 12px rgba(255,107,53,.3);
         }
         .read-more-btn:hover{ transform:translateY(-4px) scale(1.02); box-shadow:0 12px 25px rgba(255,107,53,.5); }
         .modal.fade .modal-dialog{ transform:translateY(-50px); transition:transform .4s ease-out; }
         .modal.fade.show .modal-dialog{ transform:translateY(0); }
 
-        /* Particles (global subtle sparkles) */
+        /* GRID + SLIDER for temples */
+        .grid-box{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+            gap:1.5rem;
+        }
+        .section{
+            background:#fff;
+            padding:1.5rem;
+            border-radius:15px;
+            box-shadow:0 8px 25px rgba(0,0,0,.08);
+        }
+        .slideshow-container{
+            position:relative;
+            width:100%;
+            height:230px;
+            overflow:hidden;
+            border-radius:12px;
+            margin-bottom:1rem;
+        }
+        .slide{
+            display:none;
+            width:100%;
+            height:100%;
+        }
+        .slide img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+        }
+        .prev,.next{
+            cursor:pointer;
+            position:absolute;
+            top:50%;
+            transform:translateY(-50%);
+            padding:.4rem .7rem;
+            background:rgba(0,0,0,.4);
+            color:#fff;
+            border-radius:50%;
+            font-weight:bold;
+            font-size:1rem;
+            user-select:none;
+        }
+        .prev{ left:10px; }
+        .next{ right:10px; }
+
+        /* CULTURE SECTION STYLES */
+        .culture-section{
+            padding:3rem 0;
+            background:linear-gradient(135deg,rgba(253,195,96,.25) 0%, rgba(255,255,255,.95) 50%, rgba(253,195,96,.25) 100%);
+        }
+        .culture-content{
+            max-width:1200px;
+            margin:0 auto;
+        }
+        .culture-intro{
+            text-align:center;
+            font-size:1.05rem;
+            color:#555;
+            line-height:1.8;
+            margin-bottom:2rem;
+            padding:1.5rem;
+            background:rgba(255,255,255,.9);
+            border-radius:15px;
+            box-shadow:0 8px 25px rgba(0,0,0,.08);
+            border-left:4px solid #FF6B35;
+        }
+
+        /* 3×2 grid for culture */
+        .culture-cards{
+            display:grid;
+            grid-template-columns:repeat(3, 1fr);
+            gap:1.5rem;
+        }
+
+        @media (max-width:992px){
+            .culture-cards{
+                grid-template-columns:repeat(2, 1fr);
+            }
+        }
+        @media (max-width:576px){
+            .culture-cards{
+                grid-template-columns:1fr;
+            }
+        }
+
+        .culture-card{
+            background:#fff;
+            border-radius:15px;
+            padding:1.4rem 1.4rem 1.6rem;
+            box-shadow:0 8px 25px rgba(0,0,0,.08);
+            position:relative;
+            overflow:hidden;
+            border-top:4px solid #FF6B35;
+            transition:all .35s cubic-bezier(.19,.89,.32,1.28);
+        }
+        .culture-card img{
+            width:100%;
+            height:180px;
+            object-fit:cover;
+            border-radius:12px;
+            margin-bottom:.9rem;
+        }
+        .culture-card h4{
+            color:#8B4513;
+            font-size:1.2rem;
+            margin-bottom:.4rem;
+            font-weight:700;
+        }
+        .culture-card p{
+            font-size:.95rem;
+            color:#666;
+            margin-bottom:.6rem;
+        }
+        .culture-list{
+            list-style:disc;
+            padding-left:18px;
+            font-size:.93rem;
+            color:#555;
+            margin-bottom:1rem;
+        }
+        .culture-card:hover{
+            transform:translateY(-6px) scale(1.01);
+            box-shadow:0 14px 40px rgba(0,0,0,.14);
+        }
+
+        /* Particles */
         .particles{ position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; overflow:hidden; z-index:-1; }
         .particle{
-          position:absolute; width:8px; height:8px; background:rgba(255,200,100,.6); border-radius:50%;
-          box-shadow:0 0 10px rgba(253,195,96,.85); animation:floatUp 12s linear infinite, glow 2s ease-in-out infinite;
+            position:absolute; width:8px; height:8px; background:rgba(255,200,100,.6); border-radius:50%;
+            box-shadow:0 0 10px rgba(253,195,96,.85); animation:floatUp 12s linear infinite, glow 2s ease-in-out infinite;
         }
         @keyframes glow{ 0%{opacity:.4; transform:scale(.9);} 50%{opacity:1; transform:scale(1.2);} 100%{opacity:.4; transform:scale(.9);} }
         @keyframes floatUp{ 0%{ transform:translateY(100vh) translateX(0);} 100%{ transform:translateY(-10vh) translateX(20px);} }
@@ -279,131 +390,182 @@
         .scroll-right{ opacity:0; transform:translateX(60px); transition:all .8s ease-out; }
         .scroll-right.visible{ opacity:1; transform:translateX(0); }
 
-        /* Footer */
-        footer{ background:linear-gradient(135deg,#3E2723,#5D4037); color:#FFE4B5; padding:2rem; text-align:center; }
-        footer p{ margin-bottom:.5rem; }
+        /* ==== FOOTER (GoKhana-style) ==== */
+        .ss-footer{
+            background:#050505;
+            color:#f9e0b0;
+            padding:3rem 0 0;
+            margin-top:3rem;
+            border-top:3px solid #f9a825;
+            font-family:'Georgia','Times New Roman',serif;
+        }
+
+        .footer-main{
+            padding-bottom:2.5rem;
+        }
+
+        .footer-logo-img{
+            height:42px;
+            width:42px;
+            border-radius:50%;
+            box-shadow:0 0 10px rgba(255,193,7,0.4);
+            object-fit:cover;
+        }
+
+        .footer-logo-title{
+            color:#fdd66b;
+            font-weight:700;
+            margin-bottom:.1rem;
+            font-size:1.05rem;
+        }
+
+        .footer-logo-subtitle{
+            font-size:.85rem;
+            color:#ffcc80;
+        }
+
+        .footer-social-icon svg{
+            transition:transform .25s ease, box-shadow .25s ease;
+            border-radius:22%;
+            box-shadow:0 0 12px rgba(0,0,0,.5);
+        }
+
+        .footer-social-icon:hover svg{
+            transform:translateY(-3px) scale(1.05);
+            box-shadow:0 0 20px rgba(255,213,79,.8);
+        }
+
+        .footer-heading{
+            font-size:1.1rem;
+            color:#ffe082;
+            margin-bottom:1rem;
+            font-weight:700;
+        }
+
+        .footer-links{
+            list-style:none;
+            padding:0;
+            margin:0;
+        }
+
+        .footer-links li{
+            margin-bottom:.5rem;
+        }
+
+        .footer-links a{
+            color:#f9e0b0;
+            font-size:.95rem;
+            text-decoration:none;
+            transition:color .2s ease, transform .2s ease;
+        }
+
+        .footer-links a:hover{
+            color:#ffcc80;
+            transform:translateX(3px);
+        }
+
+        .footer-bottom{
+            border-top:1px solid rgba(255,255,255,0.1);
+            margin-top:1rem;
+            padding:1rem 0;
+            background:#020202;
+            font-size:.9rem;
+        }
+        .footer-bottom p{
+            margin:0;
+        }
+
+        @media (max-width:768px){
+            .ss-footer{
+                text-align:left;
+            }
+            .footer-bottom{
+                text-align:center;
+            }
+        }
 
         /* Responsive tweaks */
         @media (max-width:992px){
-          .hero h2{ font-size:2.6rem; }
-          .hero p{ font-size:1.2rem; }
-          .hero .symbol{ width:220px; height:220px; }
+            .hero h2{ font-size:2.6rem; }
+            .hero p{ font-size:1.2rem; }
+            .hero .symbol{ width:220px; height:220px; }
         }
         @media (max-width:576px){
-          .hero{ padding:3rem 1.2rem; min-height:420px; }
-          .hero h2{ font-size:2.1rem; }
-          .hero p{ font-size:1.05rem; }
-          .hero .symbol{ width:180px; height:180px; }
+            .hero{ padding:3rem 1.2rem; min-height:420px; }
+            .hero h2{ font-size:2.1rem; }
+            .hero p{ font-size:1.05rem; }
+            .hero .symbol{ width:180px; height:180px; }
         }
+
         .breathing-image {
-    animation: breatheGlow 4.5s ease-in-out infinite;
-    transition: transform .4s ease;
-}
+            animation: breatheGlow 4.5s ease-in-out infinite;
+            transition: transform .4s ease;
+        }
+        @keyframes breatheGlow {
+            0%   { transform: scale(1); box-shadow: 0 0 14px rgba(255, 181, 70, 0.45); }
+            50%  { transform: scale(1.08); box-shadow: 0 0 28px rgba(255, 190, 100, 0.85); }
+            100% { transform: scale(1); box-shadow: 0 0 14px rgba(255, 181, 70, 0.45); }
+        }
 
-@keyframes breatheGlow {
-    0%   { transform: scale(1); box-shadow: 0 0 14px rgba(255, 181, 70, 0.45); }
-    50%  { transform: scale(1.08); box-shadow: 0 0 28px rgba(255, 190, 100, 0.85); }
-    100% { transform: scale(1); box-shadow: 0 0 14px rgba(255, 181, 70, 0.45); }
-}
         /* Sanskrit Mantra Mist Background */
-.sanskrit-bg {
-  position: relative;
-  overflow: hidden;
-}
+        .sanskrit-bg {
+            position: relative;
+            overflow: hidden;
+        }
+        .sanskrit-bg::after {
+            content: "ॐ नमः शिवाय ॐ नमो नारायणाय श्री राम जय राम जय जय राम हरे कृष्ण हरे राम";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 300%;
+            height: 300%;
+            opacity: 0.06;
+            font-size: 4rem;
+            line-height: 6rem;
+            color: #8B4513;
+            white-space: nowrap;
+            transform: rotate(-20deg);
+            animation: mantraFloat 45s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes mantraFloat {
+            from { transform: translate(-30%, -30%) rotate(-20deg); }
+            to   { transform: translate(20%, 20%) rotate(-20deg); }
+        }
 
-.sanskrit-bg::after {
-  content: "ॐ नमः शिवाय ॐ नमो नारायणाय श्री राम जय राम जय जय राम हरे कृष्ण हरे राम";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 300%;
-  height: 300%;
-  opacity: 0.06;
-  font-size: 4rem;
-  line-height: 6rem;
-  color: #8B4513;
-  white-space: nowrap;
-  transform: rotate(-20deg);
-  animation: mantraFloat 45s linear infinite;
-  pointer-events: none;
-}
-
-@keyframes mantraFloat {
-  from { transform: translate(-30%, -30%) rotate(-20deg); }
-  to   { transform: translate(20%, 20%) rotate(-20deg); }
-}
         /* Gold Ripple Hover Glow on Cards */
-.temple-card, .dharma-card {
-  position: relative;
-  overflow: hidden;
-}
-
-.temple-card::after {
-  content:"";
-  position:absolute;
-  inset:0;
-  border-radius:inherit;
-  background:radial-gradient(circle, rgba(255,200,120,0.45) 0%, transparent 60%);
-  opacity:0;
-  transform:scale(0.2);
-  transition:transform .6s ease, opacity .6s ease;
-}
-
-.temple-card:hover::after {
-  opacity:.45;
-  transform:scale(1.8);
-}
-
-        .explore-btn {
-    display: inline-block;
-    padding: 1rem 2.5rem;
-    background: linear-gradient(135deg, #FF8C42, #FDC360);
-    color: #fff !important;
-    font-size: 1.15rem;
-    font-weight: 700;
-    border-radius: 50px;
-    text-decoration: none;
-    box-shadow: 0 10px 25px rgba(253, 150, 60, 0.4);
-    position: relative;
-    overflow: hidden;
-    transition: 0.35s ease;
-}
-
-.explore-btn::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 0;
-    height: 0;
-    background: rgba(255,255,255,0.3);
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    transition: 0.55s ease;
-}
-
-.explore-btn:hover::after {
-    width: 350px;
-    height: 350px;
-}
-
-.explore-btn:hover {
-    transform: translateY(-4px) scale(1.03);
-    box-shadow: 0 18px 35px rgba(253, 150, 60, 0.5);
-}
-
-
+        .temple-card, .dharma-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .temple-card::after {
+            content:"";
+            position:absolute;
+            inset:0;
+            border-radius:inherit;
+            background:radial-gradient(circle, rgba(255,200,120,0.45) 0%, transparent 60%);
+            opacity:0;
+            transform:scale(0.2);
+            transition:transform .6s ease, opacity .6s ease;
+        }
+        .temple-card:hover::after {
+            opacity:.45;
+            transform:scale(1.8);
+        }
     </style>
 </head>
 <body>
 
-<!-- Header -->
 <header>
     <nav class="navbar navbar-expand-lg">
         <div class="container-fluid">
+
             <a class="navbar-brand" href="#">
-                <div class="logo">
-                    <div class="logo-icon">🕉</div>
+                <div class="logo d-flex align-items-center gap-2">
+                    <img src="{% static 'images/logo.png' %}"
+                         alt="Swadharma Setu Logo"
+                         style="height:55px; width:auto; border-radius:50%;
+                          box-shadow:0 0 10px rgba(0,0,0,.3);">
                     <div class="logo-text">
                         <h1>Swadharma Setu</h1>
                         <p>The Eternal Voice</p>
@@ -433,7 +595,7 @@
                         </ul>
                     </li>
 
-                    <!-- Culture (now a dropdown containing Festivals) -->
+                    <!-- Culture -->
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="cultureDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             Culture
@@ -448,26 +610,59 @@
                         </ul>
                     </li>
 
-                    <!-- Temples (now dropdown with subsections) -->
+                    <!-- Temples -->
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#temples" id="templesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <a class="nav-link dropdown-toggle" href="#" id="templesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             Temples
                         </a>
+
                         <ul class="dropdown-menu" aria-labelledby="templesDropdown">
-                            <li><a class="dropdown-item" href="#temples">Temple Section</a></li>
-                            <li><a class="dropdown-item" href="#jyotirlingas">Jyotirlingas</a></li>
-                            <li><a class="dropdown-item" href="#shakti-peethas">Shakti Peethas</a></li>
-                            <li><a class="dropdown-item" href="#char-dham">Char Dham</a></li>
-                            <li><a class="dropdown-item" href="#panch-kedar">Panch Kedar</a></li>
-                            <li><a class="dropdown-item" href="#temple-heritage">Temple Heritage</a></li>
-                            <li><a class="dropdown-item" href="#ancient-temples">Ancient Temples</a></li>
+
+                            <!-- SHAIVAS DROPDOWN (Nested) -->
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-item dropdown-toggle" href="#" id="shaivasDropdown" data-bs-toggle="dropdown">
+                                    Shaivas
+                                </a>
+
+                                <ul class="dropdown-menu" aria-labelledby="shaivasDropdown">
+                                    <li><a class="dropdown-item" href="#jyotirlingas">Jyotirlingas</a></li>
+                                    <li><a class="dropdown-item" href="#shaktipeethas">Shakti Peethas</a></li>
+                                    <li><a class="dropdown-item" href="#panchbhoota">Panch Bhoota Lingams</a></li>
+                                    <li><a class="dropdown-item" href="#pancharama">Pancharama Kshetras</a></li>
+                                    <li><a class="dropdown-item" href="#panchkedar">Panch Kedar</a></li>
+                                    <li><a class="dropdown-item" href="#panchasabha">Pancha Sabhas</a></li>
+                                    <li><a class="dropdown-item" href="#saptavidanga">Sapta Vidanga Temples</a></li>
+                                    <li><a class="dropdown-item" href="#arupadaiveedu">Arupadai Veedu (Murugan)</a></li>
+                                    <li><a class="dropdown-item" href="#globalshaiva">Global Shaiva Temples</a></li>
+                                </ul>
+                            </li>
+
+                            <!-- VAISHNAVAS DROPDOWN -->
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-item dropdown-toggle" href="#" id="vaishnavasDropdown" data-bs-toggle="dropdown">
+                                    Vaishnavas
+                                </a>
+
+                                <ul class="dropdown-menu" aria-labelledby="vaishnavasDropdown">
+                                    <li><a class="dropdown-item" href="#divyadesams">108 Divya Desams</a></li>
+                                    <li><a class="dropdown-item" href="#chardham">Char Dham</a></li>
+                                    <li><a class="dropdown-item" href="#vaishnodevi">Vaishno Devi</a></li>
+                                    <li><a class="dropdown-item" href="#panchanarayana">Pancha Narayana Temples</a></li>
+                                    <li><a class="dropdown-item" href="#panchabadri">Pancha Badri Temples</a></li>
+                                    <li><a class="dropdown-item" href="#panchakshetras">Pancha Vishnu Kshetras</a></li>
+                                    <li><a class="dropdown-item" href="#dasavatara">Dasavatara Temples</a></li>
+                                    <li><a class="dropdown-item" href="#krishnatemples">Krishna Temples</a></li>
+                                    <li><a class="dropdown-item" href="#globalvaishnava">Global Vaishnavite Temples</a></li>
+                                </ul>
+                            </li>
+
                         </ul>
                     </li>
 
-                    <!-- Chants & Shlokas (dropdown) -->
+                    <!-- Mantra Mandir -->
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="chantsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            Chants & Shlokas
+                            Mantra Mandir
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="chantsDropdown">
                             <li><a class="dropdown-item" href="#mantras"> Mantras</a></li>
@@ -483,53 +678,25 @@
                         <a class="nav-link" href="#about">About</a>
                     </li>
 
-                    <!-- Login / Signup Button -->
+                    <!-- Logout -->
                     <li class="nav-item ms-3">
                         <a href="#" onclick="logout()" class="nav-link">Logout</a>
                     </li>
+
                 </ul>
             </div>
         </div>
     </nav>
 </header>
 
-<!-- Hero -->
+<!-- HERO SECTION WRAPPER -->
 <section class="hero">
-
-    <!-- Floating Drift Symbols -->
-    <div class="hero-symbols">
-
-        <!-- OM -->
-        <div class="hero-symbol" style="top: 20%; left: 12%; animation-delay: 3s;">
-            🕉
-        </div>
-
-        <!-- SWASTIK -->
-        <div class="hero-symbol" style="top: 55%; left: 70%; animation-delay: 5s;">
-            卐
-        </div>
-
-        <!-- TRISHUL -->
-        <div class="hero-symbol" style="top: 75%; left: 25%; animation-delay: 6s;">
-            🔱
-        </div>
-
-        <!-- LOTUS -->
-        <div class="hero-symbol" style="top: 35%; left: 50%; animation-delay: 9s;">
-            🌸
-        </div>
-
-    </div>
-
     <div class="hero-content">
         <h2>Rediscover Our Timeless Heritage</h2>
         <p>Where Ancient Wisdom Meets Modern Understanding</p>
         <button class="cta-button">Begin Your Journey</button>
     </div>
-
 </section>
-
-
 
 <!-- Sanatana Dharma -->
 <section class="dharma-section sanskrit-bg">
@@ -546,359 +713,287 @@
 
             <div class="dharma-cards">
                 <div class="dharma-card">
-                    <span class="dharma-icon">📿</span>
+                    <span class="dharma-icon">
+                        <img src="https://tse2.mm.bing.net/th/id/OIP.XWRHO7Wd_-MSZwxEghHDmQHaHa?pid=ImgDet&w=191&h=191&c=7&o=7&rm=3"
+                             alt="Dharma Icon" style="width:40px; height:40px; object-fit:cover;">
+                    </span>
                     <h4>Dharma</h4>
                     <p>The cosmic law of righteousness and moral duty that sustains the universe. Living according to dharma means following truth and ethical conduct.</p>
                 </div>
                 <div class="dharma-card">
-                    <span class="dharma-icon">🔄</span>
+                    <span class="dharma-icon">
+                        <img src="https://www.ancient-symbols.com/images/symbol-directory/triskele.jpg"
+                             alt="dharma Icon" style="width:40px; height:40px; object-fit:cover;">
+                    </span>
                     <h4>Karma</h4>
                     <p>The law of cause and effect that governs all actions. Actions create reactions—teaching responsibility and purity of intention.</p>
                 </div>
                 <div class="dharma-card">
-                    <span class="dharma-icon">🕉</span>
+                  <span class="dharma-icon">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2O_jvdblNDeWb_YpCn-gsOcMZV3UaWclA8w&s"
+                         alt="Dharma Icon" style="width:40px; height:40px; object-fit:cover;">
+                  </span>
                     <h4>Moksha</h4>
                     <p>Liberation from the cycle of birth and death through self-knowledge, devotion, and spiritual practice.</p>
                 </div>
                 <div class="dharma-card">
-                    <span class="dharma-icon">🧘</span>
+                    <span class="dharma-icon">
+                      <img src="https://media.istockphoto.com/id/1157430614/vector/yin-yang-man-vector.jpg?s=612x612&w=0&k=20&c=jxC1b1m1_cr1wDCLbHdeC79exiGyQpjBNPvuqTM03PY="
+                           alt="Dharma Icon" style="width:50px; height:50px; object-fit:cover;">
+                    </span>
                     <h4>Yoga</h4>
                     <p>Union with the Divine via meditation, breath, and ethical living for holistic wellbeing.</p>
                 </div>
                 <div class="dharma-card">
-                    <span class="dharma-icon">📚</span>
+                    <span class="dharma-icon">
+                      <img src="https://www.gyaandweep.com/static/img/Chants/new_assets/vedas.webp"
+                           alt="Dharma Icon" style="width:50px; height:50px; object-fit:cover;">
+                    </span>
                     <h4>Vedas</h4>
                     <p>Ancient scriptures revealed to sages—the foundation of Hindu philosophy and ritual wisdom.</p>
                 </div>
                 <div class="dharma-card">
-                    <span class="dharma-icon">🙏</span>
+                    <span class="dharma-icon">
+                      <img src="https://i.pinimg.com/736x/34/f4/8c/34f48c7149d85a0f50d459a2d51aba10.jpg"
+                           alt="Dharma Icon" style="width:50px; height:50px; object-fit:cover;">
+                    </span>
                     <h4>Bhakti</h4>
                     <p>The path of love and surrender that brings divine grace into daily life.</p>
                 </div>
+
             </div>
 
             <div class="dharma-quote">
-                "सत्यमेव जयते" (Satyameva Jayate)<br>
-                <small style="font-size:1.1rem; color:#666;">Truth Alone Triumphs</small>
+                ధర్మో రక్షతి రక్షితః (dharmo rakṣati rakṣitaḥ) धर्मो रक्षति रक्षितः<br>
+                <small style="font-size:1.1rem; color:#666;">Dharma protects those who protect it</small>
             </div>
         </div>
     </div>
 </section>
 
 <!-- Temples -->
-<!-- Temples Section -->
-<section id="temples" class="temple-section sanskrit-bg" style="padding:70px 0;">
+<section id="temples" class="temple-section">
     <div class="container">
+        <h2 class="section-title">Sacred Temples of India</h2>
+        <p class="text-center mb-4" style="color:#666;">TEMPLES IN INDIA</p>
 
-        <h2 class="section-title text-center mb-3">Sacred Temples of India</h2>
-        <p class="text-center mb-5" style="color:#555; font-size:1.15rem;">
-            Explore India’s divine heritage, ancient architecture, and spiritual wonders.
-        </p>
+        <div class="grid-box">
 
-        <div class="row g-4">
-            <!-- Temple 1 -->
-            <div class="col-lg-4 col-md-6">
-                <div class="temple-card shadow-sm">
-                    <div class="temple-image"
-                         style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/4/4e/Tirumala_090615.jpg');">
-                    </div>
-                    <div class="temple-content">
-                        <h3 class="temple-title">Tirupati Balaji Temple</h3>
-                        <div class="temple-location">📍 Tirumala, Andhra Pradesh</div>
-                        <p class="temple-description">One of the world's most visited pilgrimage centers.</p>
-                        <button class="read-more-btn" data-bs-toggle="modal" data-bs-target="#t1">Read More →</button>
-                    </div>
+            <!-- CARD 1 -->
+            <div class="section" id="panch-kedar">
+                <div class="slideshow-container" id="slider1">
+                    <div class="slide"><img src="kedar.jpeg" alt="Kedarnath"></div>
+                    <div class="slide"><img src="tungnath.jpeg" alt="Tungnath"></div>
+                    <div class="slide"><img src="rurdhnath.jpeg" alt="Rudranath"></div>
+                    <div class="slide"><img src="madyamaheshwar.jpeg" alt="Madhyamaheshwar"></div>
+                    <div class="slide"><img src="kalpeshwar.jpeg" alt="Kalpeshwar"></div>
+                    <span class="prev" onclick="changeSlide(-1,1)">❮</span>
+                    <span class="next" onclick="changeSlide(1,1)">❯</span>
                 </div>
+                <h2>Panch Kedar</h2>
+                <p>Five sacred Himalayan Shiva temples formed where Lord Shiva manifested.</p>
+                <button class="read-more-btn" onclick="goToPage('panchkedar.html')">Read More →</button>
             </div>
 
-            <!-- Temple 2 -->
-            <div class="col-lg-4 col-md-6">
-                <div class="temple-card shadow-sm">
-                    <div class="temple-image"
-                         style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/e/e0/Madurai_Meenakshi_temple_gopuram.jpg');">
-                    </div>
-                    <div class="temple-content">
-                        <h3 class="temple-title">Meenakshi Amman Temple</h3>
-                        <div class="temple-location">📍 Madurai, Tamil Nadu</div>
-                        <p class="temple-description">A masterpiece of ancient Dravidian architecture.</p>
-                        <button class="read-more-btn" data-bs-toggle="modal" data-bs-target="#t2">Read More →</button>
-                    </div>
+            <!-- CARD 2 -->
+            <div class="section" id="chardham">
+                <div class="slideshow-container" id="slider2">
+                    <div class="slide"><img src="chardham.jpeg" alt="Char Dham"></div>
+                    <div class="slide"><img src="chardham1.jpeg" alt="Char Dham 1"></div>
+                    <div class="slide"><img src="chardham2.jpeg" alt="Char Dham 2"></div>
+                    <div class="slide"><img src="chardham3.jpeg" alt="Char Dham 3"></div>
+                    <div class="slide"><img src="chardham4.jpeg" alt="Char Dham 4"></div>
+                    <span class="prev" onclick="changeSlide(-1,2)">❮</span>
+                    <span class="next" onclick="changeSlide(1,2)">❯</span>
                 </div>
+                <h2>Char Dham</h2>
+                <p>Four divine pilgrimage sites of great spiritual importance.</p>
+                <button class="read-more-btn" onclick="goToPage('chardham.html')">Read More →</button>
             </div>
 
-            <!-- Temple 3 -->
-            <div class="col-lg-4 col-md-6">
-                <div class="temple-card shadow-sm">
-                    <div class="temple-image"
-                         style="background-image:url('https://static.toiimg.com/photo/61820954/.jpg');">
-                    </div>
-                    <div class="temple-content">
-                        <h3 class="temple-title">Golden Temple</h3>
-                        <div class="temple-location">📍 Amritsar, Punjab</div>
-                        <p class="temple-description">A symbol of peace, purity, and universal brotherhood.</p>
-                        <button class="read-more-btn" data-bs-toggle="modal" data-bs-target="#t3">Read More →</button>
-                    </div>
+            <!-- CARD 3 -->
+            <div class="section" id="shakti-peethas">
+                <div class="slideshow-container" id="slider3">
+                    <div class="slide"><img src="shaktipeetam1.jpeg" alt="Shaktipeetham 1"></div>
+                    <div class="slide"><img src="shaktipeetam2.jpeg" alt="Shaktipeetham 2"></div>
+                    <div class="slide"><img src="shaktipeetam3.jpeg" alt="Shaktipeetham 3"></div>
+                    <div class="slide"><img src="shaktipeetam4.jpeg" alt="Shaktipeetham 4"></div>
+                    <div class="slide"><img src="shaktipeetam5.jpeg" alt="Shaktipeetham 5"></div>
+                    <span class="prev" onclick="changeSlide(-1,3)">❮</span>
+                    <span class="next" onclick="changeSlide(1,3)">❯</span>
                 </div>
+                <h2>Shaktipeethams</h2>
+                <p>Divine seats of Goddess Shakti where sacred energies reside.</p>
+                <button class="read-more-btn" onclick="goToPage('shakthipeetas.html')">Read More →</button>
             </div>
 
-            <!-- Temple 4 -->
-            <div class="col-lg-4 col-md-6">
-                <div class="temple-card shadow-sm">
-                    <div class="temple-image"
-                         style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/1/10/Somanath_mandir_%28cropped%29.jpg');">
-                    </div>
-                    <div class="temple-content">
-                        <h3 class="temple-title">Somnath Temple</h3>
-                        <div class="temple-location">📍 Gujarat</div>
-                        <p class="temple-description">One of the 12 sacred Jyotirlingas of Lord Shiva.</p>
-                        <button class="read-more-btn" data-bs-toggle="modal" data-bs-target="#t4">Read More →</button>
-                    </div>
+            <!-- CARD 4 -->
+            <div class="section" id="jyotirlingas">
+                <div class="slideshow-container" id="slider4">
+                    <div class="slide"><img src="rameshwaram1.jpeg" alt="Rameshwaram 1"></div>
+                    <div class="slide"><img src="rameshwaram2.jpeg" alt="Rameshwaram 2"></div>
+                    <div class="slide"><img src="rameshwaram3.jpeg" alt="Rameshwaram 3"></div>
+                    <div class="slide"><img src="rameshwaram4.jpeg" alt="Rameshwaram 4"></div>
+                    <span class="prev" onclick="changeSlide(-1,4)">❮</span>
+                    <span class="next" onclick="changeSlide(1,4)">❯</span>
                 </div>
+                <h2>Jyotirlingas</h2>
+                <p>12 sacred manifestations of Lord Shiva's radiant presence.</p>
+                <button class="read-more-btn" onclick="goToPage('jyothirlingas.html')">Read More →</button>
             </div>
 
-            <!-- Temple 5 -->
-            <div class="col-lg-4 col-md-6">
-                <div class="temple-card shadow-sm">
-                    <div class="temple-image"
-                         style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/0/00/Kedarnath_Temple_in_June_2023.jpg');">
-                    </div>
-                    <div class="temple-content">
-                        <h3 class="temple-title">Kedarnath Temple</h3>
-                        <div class="temple-location">📍 Uttarakhand</div>
-                        <p class="temple-description">One of the holiest Shiva temples in the Himalayas.</p>
-                        <button class="read-more-btn" data-bs-toggle="modal" data-bs-target="#t5">Read More →</button>
-                    </div>
+            <!-- CARD 5 -->
+            <div class="section" id="temple-heritage">
+                <div class="slideshow-container" id="slider5">
+                    <div class="slide"><img src="heritage1.jpeg" alt="Heritage 1"></div>
+                    <div class="slide"><img src="heritage2.jpeg" alt="Heritage 2"></div>
+                    <div class="slide"><img src="heritage3.jpeg" alt="Heritage 3"></div>
+                    <div class="slide"><img src="heritage4.jpeg" alt="Heritage 4"></div>
+                    <div class="slide"><img src="heritage5.jpeg" alt="Heritage 5"></div>
+                    <span class="prev" onclick="changeSlide(-1,5)">❮</span>
+                    <span class="next" onclick="changeSlide(1,5)">❯</span>
                 </div>
+                <h2>Heritage Temples</h2>
+                <p>Architectural marvels preserving ancient cultural legacy.</p>
+                <button class="read-more-btn" onclick="goToPage('heritage.html')">Read More →</button>
             </div>
 
-
-
-            <!-- Temple 6 (NEW - Puri Jagannath Temple) -->
-            <div class="col-lg-4 col-md-6">
-                <div class="temple-card shadow-sm">
-                    <div class="temple-image"
-                         style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/0/0c/Jagannath_Puri_Temple.jpg');">
-                    </div>
-                    <div class="temple-content">
-                        <h3 class="temple-title">Jagannath Temple</h3>
-                        <div class="temple-location">📍 Puri, Odisha</div>
-                        <p class="temple-description">One of the Char Dham pilgrimage sites famous for Rath Yatra.</p>
-                        <button class="read-more-btn" data-bs-toggle="modal" data-bs-target="#t7">Read More →</button>
-                    </div>
+            <!-- CARD 6 -->
+            <div class="section" id="ancient-temples">
+                <div class="slideshow-container" id="slider6">
+                    <div class="slide"><img src="ancient1.jpeg" alt="Ancient 1"></div>
+                    <div class="slide"><img src="ancient2.jpeg" alt="Ancient 2"></div>
+                    <div class="slide"><img src="ancient3.jpeg" alt="Ancient 3"></div>
+                    <div class="slide"><img src="ancient4.jpeg" alt="Ancient 4"></div>
+                    <div class="slide"><img src="ancient5.jpeg" alt="Ancient 5"></div>
+                    <span class="prev" onclick="changeSlide(-1,6)">❮</span>
+                    <span class="next" onclick="changeSlide(1,6)">❯</span>
                 </div>
+                <h2>Ancient Wonders</h2>
+                <p>Timeless stone structures echoing sacred history.</p>
+                <button class="read-more-btn" onclick="goToPage('ancient.html')">Read More →</button>
             </div>
 
         </div>
-
     </div>
 </section>
-
-
-
-
-<!-- Festivals Section -->
-<section id="festivals" class="temple-section sanskrit-bg" style="padding:4rem 0; margin-top:4rem;">
-    <div class="container">
-
-        <h2 class="section-title scroll-left">Major Hindu Festivals</h2>
-        <p class="text-center mb-5" style="color:#666; font-size:1.1rem;">
-            Celebrations that illuminate our culture, devotion, and eternal traditions.
-        </p>
-
-        <div class="row g-4">
-
-            <!-- Dussehra -->
-            <div class="col-lg-6 col-md-6 scroll-left">
-                <div class="temple-card">
-                    <div class="temple-image"
-                         style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Dussehra_festival.jpg/640px-Dussehra_festival.jpg');
-                               height:230px; border-radius:12px; background-size:cover;">
-                    </div>
-                    <div class="temple-content">
-                        <h3 class="temple-title">Vijayadashami (Dussehra)</h3>
-                        <div class="temple-location">📍 Celebrated Across India</div>
-                        <p class="temple-description">Festival symbolizing the victory of good over evil, marking Lord Rama’s triumph over Ravana.</p>
-                        <button class="read-more-btn" data-bs-toggle="modal" data-bs-target="#dussehraModal">Read More →</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Diwali -->
-            <div class="col-lg-6 col-md-6 scroll-right">
-                <div class="temple-card">
-                    <div class="temple-image"
-                         style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Diwali_Diyas_in_India.jpg/640px-Diwali_Diyas_in_India.jpg');
-                               height:230px; border-radius:12px; background-size:cover;">
-                    </div>
-                    <div class="temple-content">
-                        <h3 class="temple-title">Diwali – Festival of Lights</h3>
-                        <div class="temple-location">📍 Bharath</div>
-                        <p class="temple-description">Symbolizes the triumph of light over darkness and the return of Lord Rama to Ayodhya.</p>
-                        <button class="read-more-btn" data-bs-toggle="modal" data-bs-target="#diwaliModal">Read More →</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Sankranthi -->
-            <div class="col-lg-6 col-md-6 scroll-left">
-                <div class="temple-card">
-                    <div class="temple-image"
-                         style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Pongal_festival_cow.jpg/640px-Pongal_festival_cow.jpg');
-                               height:230px; border-radius:12px; background-size:cover;">
-                    </div>
-                    <div class="temple-content">
-                        <h3 class="temple-title">Makara Sankranthi / Pongal</h3>
-                        <div class="temple-location">📍 South India</div>
-                        <p class="temple-description">A harvest festival thanking the Sun God and celebrating abundance and prosperity.</p>
-                        <button class="read-more-btn" data-bs-toggle="modal" data-bs-target="#sankranthiModal">Read More →</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Ugadi -->
-            <div class="col-lg-6 col-md-6 scroll-right">
-                <div class="temple-card">
-                    <div class="temple-image"
-                         style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Ugadi_festival.jpg/640px-Ugadi_festival.jpg');
-                               height:230px; border-radius:12px; background-size:cover;">
-                    </div>
-                    <div class="temple-content">
-                        <h3 class="temple-title">Ugadi – Telugu New Year</h3>
-                        <div class="temple-location">📍 Andhra Pradesh & Karnataka</div>
-                        <p class="temple-description">Marks the beginning of a new year with fresh beginnings, rituals, and prayers.</p>
-                        <button class="read-more-btn" data-bs-toggle="modal" data-bs-target="#ugadiModal">Read More →</button>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- EXPLORE MORE BUTTON -->
-        <div class="text-center mt-5">
-            <a href="festivals.html" class="explore-btn">
-                🌟 Explore All Festivals & Their Importance →
-            </a>
-        </div>
-
-    </div>
-</section>
-
 
 <!-- Culture -->
-<!-- Culture -->
-<section id="culture" class="temple-section sanskrit-bg" style="padding: 3rem 0; margin-top: 3rem;">
+<section id="culture" class="culture-section sanskrit-bg">
     <div class="container">
-        <h2 class="section-title scroll-left">Hindu Traditions & Cultural Heritage</h2>
-        <p class="text-center mb-4" style="color:#666; font-size:1.05rem;">
-            Explore the sacred traditions that define the spiritual soul of Bharath.
-        </p>
-
-        <div class="row g-4">
-
-            <!-- 1 -->
-            <div class="col-lg-4 col-md-6 scroll-left">
-                <div class="temple-card h-100" style="padding:1.2rem;">
-                    <div class="temple-image"
-                         style="background-image:url('https://www.culturalchronicles.com/wp-content/uploads/2024/07/compress_diwali_2022_reasons.webp');
-                                height:180px; background-size:cover; border-radius:10px;">
-                    </div>
-                    <h3 class="temple-title mt-3">Sacred Hindu Festivals</h3>
-                    <p class="temple-description">
-                        Diwali, Holi, Pongal, Navratri — celebrations of devotion and unity.
-                    </p>
-                    <button class="read-more-btn mt-auto" data-bs-toggle="modal" data-bs-target="#festivalModal">Read More →</button>
-                </div>
+        <h2 class="section-title">Indian Culture & Tradition</h2>
+        <div class="culture-content">
+            <div class="culture-intro">
+                Indian culture is one of the oldest and richest in the world, rooted in the eternal principles of Sanatana Dharma.
+                It encompasses a profound philosophy, vibrant festivals, classical arts, social traditions, scientific wisdom,
+                and a holistic lifestyle that has been preserved and passed down through generations.
             </div>
 
-            <!-- 2 -->
-            <div class="col-lg-4 col-md-6 scroll-animate">
-                <div class="temple-card h-100" style="padding:1.2rem;">
-                    <div class="temple-image"
-                         style="background-image:url('https://cdn.britannica.com/99/126699-004-4DF6AC35/performance.jpg');
-                                height:180px; background-size:cover; border-radius:10px;">
-                    </div>
-                    <h3 class="temple-title mt-3">Classical Dance Traditions</h3>
-                    <p class="temple-description">
-                        Bharatanatyam, Kathak, Kuchipudi — divine storytelling through art.
-                    </p>
-                    <button class="read-more-btn mt-auto" data-bs-toggle="modal" data-bs-target="#danceModal">Read More →</button>
+            <div class="culture-cards">
+                <!-- Philosophy & Scriptures -->
+                <div class="culture-card" id="traditions">
+                    <img src="https://th.bing.com/th/id/OIP.hD0PTeafLuN1a5VRTtjWkwHaD5?w=316&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Philosophy & Scriptures">
+                    <h4>Philosophy & Scriptures</h4>
+                    <p>The foundation of Indian thought and spiritual wisdom</p>
+                    <ul class="culture-list">
+                        <li>Vedas & Upanishads</li>
+                        <li>Ramayana & Mahabharata</li>
+                        <li>Bhagavad Gita</li>
+                        <li>Puranas & Darshanas</li>
+                    </ul>
+                    <a href="?page=Philosophy_scriptures" class="read-more-btn">Read More →</a>
+                </div>
+
+                <!-- Festivals & Rituals -->
+                <div class="culture-card" id="festivals">
+                    <img src="https://hinduvism.com/wp-content/uploads/2024/10/Untitled-design-2024-10-16T131635.363-696x398.jpg" alt="Festivals & Rituals">
+                    <h4>Festivals & Rituals</h4>
+                    <p>Celebrations that mark the rhythm of life and devotion</p>
+                    <ul class="culture-list">
+                        <li>Deepavali, Holi, Pongal, Navratri</li>
+                        <li>Daily pooja & mantras</li>
+                        <li>Samskaras (life rites)</li>
+                        <li>Temple yajnas & vratas</li>
+                    </ul>
+                    <a href="?page=Festivals_Rituals" class="read-more-btn">Read More →</a>
+                </div>
+
+                <!-- Arts, Dance & Music -->
+                <div class="culture-card" id="dance">
+                    <img src="https://i.pinimg.com/736x/70/0e/5d/700e5de390da9236247f8122e874cc1f.jpg" alt="Arts, Dance & Music">
+                    <h4>Arts, Dance & Music</h4>
+                    <p>Divine expressions through artistic forms</p>
+                    <ul class="culture-list">
+                        <li>Bharatanatyam, Kuchipudi, Kathak</li>
+                        <li>Hindustani & Carnatic music</li>
+                        <li>Veena, Tabla, Sitar, Flute</li>
+                        <li>Temple sculpture & murals</li>
+                    </ul>
+                    <a href="?page=Arts_Dance_Music" class="read-more-btn">Read More →</a>
+                </div>
+
+                <!-- Social Traditions -->
+                <div class="culture-card">
+                    <img src="https://img.freepik.com/premium-photo/happy-indian-family-having-lunch-together-home_641503-83486.jpg" alt="Social Traditions">
+                    <h4>Social Traditions</h4>
+                    <p>The fabric of relationships and community life</p>
+                    <ul class="culture-list">
+                        <li>Joint family & community life</li>
+                        <li>Respect for elders & guests</li>
+                        <li>Guru–Shishya parampara</li>
+                        <li>Traditional samskaras</li>
+                    </ul>
+                    <a href="?page=Social_Traditions" class="read-more-btn">Read More →</a>
+                </div>
+
+                <!-- Science, Ayurveda & Yoga -->
+                <div class="culture-card">
+                    <img src="https://www.thecolombopost.org/wp-content/uploads/2021/06/Ayurveda-Auyweda22.jpg" alt="Science, Ayurveda & Yoga">
+                    <h4>Science, Ayurveda & Yoga</h4>
+                    <p>Ancient wisdom for holistic wellbeing</p>
+                    <ul class="culture-list">
+                        <li>Ayurveda – Vata, Pitta, Kapha</li>
+                        <li>Yoga, dhyana & pranayama</li>
+                        <li>Jyotish, Ganita & astronomy</li>
+                        <li>Vastu Shastra</li>
+                    </ul>
+                    <a href="?page=Science_Ayurveda_Yoga" class="read-more-btn">Read More →</a>
+                </div>
+
+                <!-- Food, Lifestyle & Ethics -->
+                <div class="culture-card" id="food">
+                    <img src="https://tse4.mm.bing.net/th/id/OIP.n4whmM0Ik0UBlYR-q03BeAHaEK?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Food, Lifestyle & Ethics">
+                    <h4>Food, Lifestyle & Ethics</h4>
+                    <p>Conscious living through mindful practices</p>
+                    <ul class="culture-list">
+                        <li>Sattvic, Rajasic, Tamasic food</li>
+                        <li>Vegetarian & Ahimsa culture</li>
+                        <li>Prasadam & anna daanam</li>
+                        <li>Clean, mindful living</li>
+                    </ul>
+                    <a href="?page=Food_Lifestyle_Ethics" class="read-more-btn">Read More →</a>
                 </div>
             </div>
-
-            <!-- 3 -->
-            <div class="col-lg-4 col-md-6 scroll-right">
-                <div class="temple-card h-100" style="padding:1.2rem;">
-                    <div class="temple-image"
-                         style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/8/8f/Carnatic_music.jpg');
-                                height:180px; background-size:cover; border-radius:10px;">
-                    </div>
-                    <h3 class="temple-title mt-3">Vedic Music & Chanting</h3>
-                    <p class="temple-description">
-                        Mantras, bhajans, Carnatic music — sacred vibrations for the soul.
-                    </p>
-                    <button class="read-more-btn mt-auto" data-bs-toggle="modal" data-bs-target="#musicModal">Read More →</button>
-                </div>
-            </div>
-
-            <!-- 4 -->
-            <div class="col-lg-4 col-md-6 scroll-left">
-                <div class="temple-card h-100" style="padding:1.2rem;">
-                    <div class="temple-image"
-                         style="background-image:url('https://i0.wp.com/corrianderleaf.com/wp-content/uploads/2024/03/Indian-Food-Culture-Continues-to-Captivate-the-World.png?fit=750%2C450&ssl=1');
-                                height:180px; background-size:cover; border-radius:10px;">
-                    </div>
-                    <h3 class="temple-title mt-3">Traditional Indian Foods</h3>
-                    <p class="temple-description">
-                        Sattvic foods, prasadam, ancient Ayurvedic nourishment.
-                    </p>
-                    <button class="read-more-btn mt-auto" data-bs-toggle="modal" data-bs-target="#foodModal">Read More →</button>
-                </div>
-            </div>
-
-            <!-- 5 -->
-            <div class="col-lg-4 col-md-6 scroll-animate">
-                <div class="temple-card h-100" style="padding:1.2rem;">
-                    <div class="temple-image"
-                         style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/6/6a/Indian_handicrafts.jpg');
-                                height:180px; background-size:cover; border-radius:10px;">
-                    </div>
-                    <h3 class="temple-title mt-3">Indian Handicrafts</h3>
-                    <p class="temple-description">
-                        Woodwork, pottery, carvings — Bharat's artistic heritage preserved.
-                    </p>
-                    <button class="read-more-btn mt-auto" data-bs-toggle="modal" data-bs-target="#handicraftModal">Read More →</button>
-                </div>
-            </div>
-
-            <!-- 6 -->
-            <div class="col-lg-4 col-md-6 scroll-right">
-                <div class="temple-card h-100" style="padding:1.2rem;">
-                    <div class="temple-image"
-                         style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/4/43/Hindu_ritual.jpg');
-                                height:180px; background-size:cover; border-radius:10px;">
-                    </div>
-                    <h3 class="temple-title mt-3">Sacred Rituals & Traditions</h3>
-                    <p class="temple-description">
-                        Yajnas, pujas, sandhya practices connecting life with divinity.
-                    </p>
-                    <button class="read-more-btn mt-auto" data-bs-toggle="modal" data-bs-target="#ritualModal">Read More →</button>
-                </div>
-            </div>
-
         </div>
-
-        <div class="text-center mt-4">
-            <a href="culture.html" class="explore-btn">🎭 Explore Indian Culture →</a>
-        </div>
-
     </div>
 </section>
 
+<section id="details-page" style="display:none; padding:2rem;">
+    <h2 id="details-title"></h2>
+    <p id="details-content"></p>
 
+    <button onclick="goBack()" style="
+        background:#FF6B35;
+        color:#fff;
+        padding:8px 15px;
+        border:none;
+        border-radius:8px;
+        margin-top:20px;
+        cursor:pointer;
+    ">← Back</button>
+</section>
 
-
-
-<!-- Modals -->
+<!-- Modals (Festivals, Dance, Music, Food) -->
 <div class="modal fade" id="festivalModal" tabindex="-1">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content rounded-4 shadow-lg">
@@ -1031,7 +1126,7 @@
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKaZLsQXODRma8WPw6TUnggKUeOoJhVuzyTg&s"
                          class="breathing-image"
                          style="width:140px; height:140px; object-fit:cover; border-radius:50%; margin-bottom:1.2rem; border:4px solid rgba(255,200,120,0.8);"
-                         alt="Shraddha">
+                         alt="Viveka">
                     <h3 style="color:#FF6B35;">Step 2 — Viveka</h3>
                     <p style="color:#777;">Understanding reveals the inner light.</p>
                     <ul style="text-align:left; color:#555; padding-left:15px;">
@@ -1047,7 +1142,7 @@
                     <img src="https://hindumirror.com/wp-content/uploads/2025/11/atman-and-brahman-meaning-hinduism.webp"
                          class="breathing-image"
                          style="width:140px; height:140px; object-fit:cover; border-radius:50%; margin-bottom:1.2rem; border:4px solid rgba(255,200,120,0.8);"
-                         alt="Shraddha">
+                         alt="Jnana">
                     <h3 style="color:#FF6B35;">Step 3 — Jnana</h3>
                     <p style="color:#777;">The seeker realizes the Divine within.</p>
                     <ul style="text-align:left; color:#555; padding-left:15px;">
@@ -1060,13 +1155,7 @@
 
         </div>
     </div>
-    <div class="text-center mt-5">
-        <a href="learning-path.html" class="explore-btn">📚 Explore Complete Learning Path →</a>
-    </div>
 </section>
-
-
-
 
 <!-- Daily practice -->
 <section id="daily-practice" class="temple-section scroll-animate" style="background:linear-gradient(135deg,#FFF8EA,#FFE5C3); padding:4rem 0; margin:4rem 0;">
@@ -1109,12 +1198,7 @@
         </div>
 
     </div>
-    <div class="text-center mt-5">
-        <a href="daily-practice.html" class="explore-btn">🕯️ Explore Daily Practices →</a>
-    </div>
 </section>
-
-
 
 <section id="community" class="temple-section scroll-animate" style="padding:4rem 0;">
     <div class="container text-center">
@@ -1153,14 +1237,11 @@
     </div>
 </section>
 
-
-
 <!-- Impact -->
 <section id="impact" class="temple-section scroll-animate" style="margin-top:4rem;">
     <div class="container">
         <h2 class="section-title scroll-left">Our Impact</h2>
         <p class="text-center mb-5 scroll-animate" style="color:#666; font-size:1.1rem;">Reaching thousands every day with wisdom, culture and spirituality.</p>
-
         <div class="row g-4">
             <div class="col-lg-3 col-md-6 scroll-animate">
                 <div class="temple-card text-center" style="padding:2rem;">
@@ -1247,56 +1328,231 @@
 </div>
 
 <!-- Footer -->
-<footer>
-    <p>🕉 Sanatana Vani - सनातन वाणी</p>
-    <p>A Cultural Preservation Initiative | Not for Profit, But for Purpose</p>
-    <p style="margin-top:1rem; font-size:.9rem;">© 2025 | Made with devotion for our eternal heritage</p>
+<footer class="ss-footer">
+    <div class="container">
+
+        <div class="row footer-main">
+            <!-- LEFT: Logo + Social icons -->
+            <div class="col-lg-4 col-md-6 mb-4 footer-brand-col">
+                <div class="footer-logo d-flex align-items-center mb-3">
+                    <img src="{% static 'images/logo.png' %}"
+                         alt="Swadharma Setu Logo"
+                         class="footer-logo-img">
+                    <div class="ms-2">
+                        <h4 class="footer-logo-title">Swadharma Setu</h4>
+                        <p class="footer-logo-subtitle mb-0">The Eternal Voice</p>
+                    </div>
+                </div>
+
+                <div class="footer-social d-flex align-items-center gap-3">
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/swadharma_setu?igsh=MWhjMTR0NDdrbTdyMw==" target="_blank" class="footer-social-icon">
+                        <svg width="26" height="26" viewBox="0 0 512 512">
+                            <defs>
+                                <linearGradient id="instaGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#f58529"/>
+                                    <stop offset="30%" stop-color="#dd2a7b"/>
+                                    <stop offset="60%" stop-color="#8134af"/>
+                                    <stop offset="100%" stop-color="#515bd4"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="512" height="512" rx="120" fill="url(#instaGradient)"/>
+                            <path fill="white" d="M349.33 69.33H162.67A93.42 93.42 0 0 0 69.33 162.67v186.66A93.42 93.42 0 0 0 162.67 442.67h186.66A93.42 93.42 0 0 0 442.67 349.33V162.67A93.42 93.42 0 0 0 349.33 69.33ZM256 346.67A90.67 90.67 0 1 1 346.67 256 90.8 90.8 0 0 1 256 346.67Zm94.4-204A21.73 21.73 0 1 1 372.13 121 21.8 21.8 0 0 1 350.4 142.67Z"/>
+                            <circle cx="256" cy="256" r="60" fill="white"/>
+                        </svg>
+                    </a>
+
+                    <!-- Email -->
+                    <a href="mailto:yourmail@gmail.com" target="_blank" class="footer-social-icon">
+                        <svg width="26" height="26" viewBox="0 0 512 512">
+                            <defs>
+                                <linearGradient id="gradEmail" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#f58529"/>
+                                    <stop offset="30%" stop-color="#dd2a7b"/>
+                                    <stop offset="60%" stop-color="#8134af"/>
+                                    <stop offset="100%" stop-color="#515bd4"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="512" height="512" rx="100" fill="url(#gradEmail)"/>
+                            <path fill="white"
+                                  d="M467 147v218c0 23-19 42-42 42H87c-23 0-42-19-42-42V147c0-23 19-42 42-42h338c23 0 42 19 42 42zm-61 0H106l155 113 155-113zm-310 30v158l103-79-103-79zm154 107l-44-32-110 85h308l-110-85-44 32zm51-32l103 79V177l-103 75z"/>
+                        </svg>
+                    </a>
+
+                    <!-- X / Twitter -->
+                    <a href="https://x.com/yourpage" target="_blank" class="footer-social-icon">
+                        <svg width="26" height="26" viewBox="0 0 512 512">
+                            <defs>
+                                <linearGradient id="gradX" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#f58529"/>
+                                    <stop offset="30%" stop-color="#dd2a7b"/>
+                                    <stop offset="60%" stop-color="#8134af"/>
+                                    <stop offset="100%" stop-color="#515bd4"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="512" height="512" rx="100" fill="url(#gradX)"/>
+                            <path fill="white" d="M350 120h-49l-70 84-68-84h-51l94 116-99 120h50l74-90 73 90h52l-98-118z"/>
+                        </svg>
+                    </a>
+
+                    <!-- Phone -->
+                    <a href="tel:+91XXXXXXXXXX" class="footer-social-icon">
+                        <svg width="26" height="26" viewBox="0 0 512 512">
+                            <defs>
+                                <linearGradient id="gradPhone" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#f58529"/>
+                                    <stop offset="30%" stop-color="#dd2a7b"/>
+                                    <stop offset="60%" stop-color="#8134af"/>
+                                    <stop offset="100%" stop-color="#515bd4"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="512" height="512" rx="100" fill="url(#gradPhone)"/>
+                            <path fill="white" d="M391 329l-59-25a21 21 0 0 0-24 6l-26 32a273 273 0 0 1-107-107l32-26a21 21 0 0 0 6-24l-25-59a21 21 0 0 0-19-13h-54a21 21 0 0 0-21 21c0 164 133 297 297 297a21 21 0 0 0 21-21v-54a21 21 0 0 0-13-19z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- MIDDLE: Company / Dharma links -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <h5 class="footer-heading">Discover</h5>
+                <ul class="footer-links">
+                    <li><a href="#about">About Swadharma Setu</a></li>
+                    <li><a href="#temples">Temple Trails</a></li>
+                    <li><a href="#culture">Culture & Traditions</a></li>
+                    <li><a href="#learning-path">Learning Path</a></li>
+                    <li><a href="#community">Community & Events</a></li>
+                </ul>
+            </div>
+
+            <!-- RIGHT: Quick links -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <h5 class="footer-heading">Quick Links</h5>
+                <ul class="footer-links">
+                    <li><a href="#mantras">Mantra Mandir</a></li>
+                    <li><a href="#daily-practice">Daily Practices</a></li>
+                    <li><a href="#contact">Contact & Feedback</a></li>
+                    <li><a href="#">Terms & Guidelines</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <p class="mb-1 mb-md-0">
+                © 2025 Swadharma Setu. All rights reserved. |
+                Made with devotion for our eternal heritage 🕉
+            </p>
+            <p class="mb-0 small">A cultural preservation initiative — Not for profit, but for purpose.</p>
+        </div>
+    </div>
 </footer>
+
 
 <!-- Scripts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>
+    // TEMP logout handler
+    function logout(){
+        alert("Logout clicked (hook to Django logout view here).");
+    }
 
-    const token = localStorage.getItem("jwtToken");
-if (!token) {
-    window.location.href = "/index.html";
-}
+    // Preload via JS as well
+    ["https://upload.wikimedia.org/wikipedia/commons/8/8e/Om_symbol.svg",
+        "https://upload.wikimedia.org/wikipedia/commons/2/28/Swastika_%28Hinduism%29.svg",
+        "https://upload.wikimedia.org/wikipedia/commons/6/6a/Trishul_symbol.svg",
+        "https://upload.wikimedia.org/wikipedia/commons/9/99/Sacred_Lotus.svg"
+    ].forEach(src => { const img = new Image(); img.src = src; });
 
-   // Preload via JS as well (extra safety on some browsers)
-   ["https://upload.wikimedia.org/wikipedia/commons/8/8e/Om_symbol.svg",
-    "https://upload.wikimedia.org/wikipedia/commons/2/28/Swastika_%28Hinduism%29.svg",
-    "https://upload.wikimedia.org/wikipedia/commons/6/6a/Trishul_symbol.svg",
-    "https://upload.wikimedia.org/wikipedia/commons/9/99/Sacred_Lotus.svg"
-   ].forEach(src => { const img = new Image(); img.src = src; });
+    // Redirect Function
+    function goToPage(page){
+        window.location.href = page;
+    }
 
-   // Reveal-on-scroll
-   document.addEventListener("DOMContentLoaded", () => {
-     const items = document.querySelectorAll(".scroll-animate, .scroll-left, .scroll-right");
-     const observer = new IntersectionObserver(entries=>{
-       entries.forEach(entry=>{
-         if(entry.isIntersecting){ entry.target.classList.add("visible"); }
-       });
-     }, {threshold: .2});
-     items.forEach(item=>observer.observe(item));
-   });
+    // Slideshow Logic
+    let slideIndex = [1,1,1,1,1,1];
 
-   // Smooth scrolling for nav links
-   document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
-     anchor.addEventListener('click', function(e){
-       const href = this.getAttribute('href');
-       if(href && href.startsWith('#')){
-         e.preventDefault();
-         const target = document.querySelector(href);
-         if(target){ target.scrollIntoView({behavior:'smooth', block:'start'}); }
-       }
-     });
-   });
+    function changeSlide(n,id){
+        slideIndex[id-1] += n;
+        showSlides(slideIndex[id-1], id);
+    }
 
-    function logout() {
-    localStorage.removeItem("jwtToken");
-    localStorage.removeItem("currentUser");
-    window.location.href = "/index.html";
-}
+    function showSlides(n,id){
+        const slides = document.querySelectorAll("#slider" + id + " .slide");
+        if (!slides.length) return;
+
+        if(n > slides.length) slideIndex[id-1] = 1;
+        if(n < 1) slideIndex[id-1] = slides.length;
+
+        slides.forEach(s => s.style.display="none");
+        slides[slideIndex[id-1]-1].style.display="block";
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        // Init slides
+        for(let i=1; i<=6; i++){
+            showSlides(1,i);
+        }
+
+        // Auto slide
+        const autoSlideDuration = 3000;
+        setInterval(() => {
+            for(let i = 1; i <= 6; i++){
+                slideIndex[i-1]++;
+                showSlides(slideIndex[i-1], i);
+            }
+        }, autoSlideDuration);
+
+        // Reveal-on-scroll
+        const items = document.querySelectorAll(".scroll-animate, .scroll-left, .scroll-right");
+        const observer = new IntersectionObserver(entries=>{
+            entries.forEach(entry=>{
+                if(entry.isIntersecting){ entry.target.classList.add("visible"); }
+            });
+        }, {threshold: .2});
+        items.forEach(item=>observer.observe(item));
+
+        // Smooth scrolling for nav links (ignore dropdown toggles)
+        document.querySelectorAll('a[href^="#"]:not(.dropdown-toggle)').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href && href.startsWith('#')) {
+                    const target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+
+        // Nested dropdown toggle for Shaivas / Vaishnavas
+        document.querySelectorAll('.dropdown-submenu > .dropdown-toggle').forEach(function (el) {
+            el.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const parentMenu = el.closest('.dropdown-menu');
+                if (parentMenu) {
+                    parentMenu.querySelectorAll('.dropdown-menu.show').forEach(m => {
+                        if (m !== el.nextElementSibling) {
+                            m.classList.remove('show');
+                        }
+                    });
+                }
+
+                const submenu = el.nextElementSibling;
+                if (submenu) {
+                    submenu.classList.toggle('show');
+                }
+            });
+        });
+    });
 </script>
+
 </body>
 </html>

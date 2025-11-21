@@ -3,42 +3,35 @@ package swadharmasetu.sanathana.entity;
 import jakarta.persistence.*;
 import swadharmasetu.sanathana.security.ERole;
 
-import java.time.Instant;
-
 @Entity
-@Table(
-        name = "users",
-        uniqueConstraints = {
-                @UniqueConstraint(columnNames = "username"),
-                @UniqueConstraint(columnNames = "email")
-        }
-)
+@Table(name = "users")
 public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable=false, length = 50)
+    @Column(nullable = false, unique = true)
     private String username;
 
-    @Column(nullable=false, length = 120)
+    @Column(nullable = false, unique = true)
     private String email;
 
-    @Column(nullable=false)
-    private String password; // BCrypted
+    private String password;
+
+    private String name;
+
+    private String profileImage;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable=false, length = 20)
-    private ERole role = ERole.ROLE_USER;
+    private ERole role;
 
     @Column(nullable = false)
     private boolean enabled = true;
 
-    @Column(nullable = false, updatable = false)
-    private Instant createdAt = Instant.now();
+    @Column(unique = true)
+    private String phone;
 
-    // constructors
     public User() {}
 
     public User(String username, String email, String password, ERole role) {
@@ -46,64 +39,43 @@ public class User {
         this.email = email;
         this.password = password;
         this.role = role;
+        this.enabled = true; // default enabled
     }
 
-    // Getters & Setters
+    // GETTERS & SETTERS
 
-    public Long getId() {
-        return id;
-    }
+    public Long getId() { return id; }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    public void setId(Long id) { this.id = id; }
 
-    public String getUsername() {
-        return username;
-    }
+    public String getUsername() { return username; }
 
-    public void setUsername(String username) {
-        this.username = username;
-    }
+    public void setUsername(String username) { this.username = username; }
 
-    public String getEmail() {
-        return email;
-    }
+    public String getEmail() { return email; }
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
+    public void setEmail(String email) { this.email = email; }
 
-    public String getPassword() {
-        return password;
-    }
+    public String getPassword() { return password; }
 
-    public void setPassword(String password) {
-        this.password = password;
-    }
+    public void setPassword(String password) { this.password = password; }
 
-    public ERole getRole() {
-        return role;
-    }
+    public ERole getRole() { return role; }
 
-    public void setRole(ERole role) {
-        this.role = role;
-    }
+    public void setRole(ERole role) { this.role = role; }
 
-    public boolean isEnabled() {
-        return enabled;
-    }
+    public String getName() { return name; }
 
-    public void setEnabled(boolean enabled) {
-        this.enabled = enabled;
-    }
+    public void setName(String name) { this.name = name; }
 
-    public Instant getCreatedAt() {
-        return createdAt;
-    }
+    public String getProfileImage() { return profileImage; }
 
-    public void setCreatedAt(Instant createdAt) {
-        this.createdAt = createdAt;
-    }
+    public void setProfileImage(String profileImage) { this.profileImage = profileImage; }
 
+    public boolean isEnabled() { return enabled; }  // <--- ADD THIS
+
+    public void setEnabled(boolean enabled) { this.enabled = enabled; }
+
+    public String getPhone() { return phone; }
+    public void setPhone(String phone) { this.phone = phone; }
 }

@@ -1,57 +1,97 @@
 package swadharmasetu.sanathana.service;
 
+import com.google.api.client.googleapis.auth.oauth2.GoogleAuthorizationCodeTokenRequest;
 import com.google.api.client.googleapis.auth.oauth2.GoogleIdToken;
-import com.google.api.client.googleapis.auth.oauth2.GoogleIdTokenVerifier;
+import com.google.api.client.googleapis.auth.oauth2.GoogleTokenResponse;
 import com.google.api.client.http.javanet.NetHttpTransport;
 import com.google.api.client.json.gson.GsonFactory;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.security.core.Authentication;
-import swadharmasetu.sanathana.entity.User;
-import swadharmasetu.sanathana.security.ERole;
-import swadharmasetu.sanathana.dto.LoginRequest;
-import swadharmasetu.sanathana.dto.SignupRequest;
-import swadharmasetu.sanathana.dto.JwtResponse;
-import swadharmasetu.sanathana.dto.MessageResponse;
-import swadharmasetu.sanathana.repository.UserRepository;
-import swadharmasetu.sanathana.security.JwtUtils;
-import swadharmasetu.sanathana.security.UserDetailsImpl;
+import com.google.api.client.util.Value;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.authentication.*;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
+import swadharmasetu.sanathana.dto.*;
+import swadharmasetu.sanathana.entity.User;
+import swadharmasetu.sanathana.repository.UserRepository;
+import swadharmasetu.sanathana.security.ERole;
+import swadharmasetu.sanathana.security.JwtUtils;
+import swadharmasetu.sanathana.security.UserDetailsImpl;
+
 import java.util.UUID;
 
 @Service
 public class AuthService {
 
     @Autowired
-    AuthenticationManager authenticationManager;
+    private AuthenticationManager authenticationManager;
 
     @Autowired
-    UserRepository userRepository;
+    private UserRepository userRepository;
 
     @Autowired
-    PasswordEncoder encoder;
+    private PasswordEncoder encoder;
 
     @Autowired
-    JwtUtils jwtUtils;
+    private JwtUtils jwtUtils;
 
-    @Value("${app.googleClientId}")
-    private String googleClientId;
+    @Autowired
+    private GoogleAuthService googleAuthService;
+
+    @Value("${google.client-id}")
+    private String clientId;
+
+    @Value("${google.client-secret}")
+    private String clientSecret;
+
+    @Value("${google.redirect-uri}")
+    private String redirectUri;
 
 
+    // ===================== GOOGLE LOGIN =====================
+    public JwtResponse googleLogin(String token) throws Exception {
+
+        GoogleIdToken.Payload payload = googleAuthService.verify(token);
+
+        String email = payload.getEmail();
+        String name = (String) payload.get("name");
+
+        User user = userRepository.findByEmail(email).orElse(null);
+
+        if (user == null) {
+            user = new User();
+            user.setUsername(email);
+            user.setEmail(email);
+            user.setPassword(encoder.encode("google-" + UUID.randomUUID()));
+            user.setRole(ERole.ROLE_USER);
+
+            userRepository.save(user);
+        }
+
+        String jwt = jwtUtils.generateTokenFromUsername(email);
+
+        return new JwtResponse(
+                jwt,
+                user.getId(),
+                user.getUsername(),
+                user.getEmail(),
+                user.getRole().name()
+        );
+    }
+
+    // ===================== NORMAL LOGIN =====================
     public JwtResponse login(LoginRequest loginRequest) {
 
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
                         loginRequest.getUsername(),
-                        loginRequest.getPassword()));
+                        loginRequest.getPassword()
+                )
+        );
 
-        var userDetails = (UserDetailsImpl) authentication.getPrincipal();
+        UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
         String jwt = jwtUtils.generateJwtToken(authentication);
 
         return new JwtResponse(
@@ -63,22 +103,22 @@ public class AuthService {
         );
     }
 
-    public MessageResponse register(SignupRequest signUpRequest) {
+    // ===================== REGISTER =====================
+    public MessageResponse register(SignupRequest req) {
 
-        if (userRepository.existsByUsername(signUpRequest.getUsername())) {
-            return new MessageResponse("Error: Username is already taken!");
+        if (userRepository.existsByUsername(req.getUsername())) {
+            return new MessageResponse("Error: Username already taken!");
         }
 
-        if (userRepository.existsByEmail(signUpRequest.getEmail())) {
-            return new MessageResponse("Error: Email is already in use!");
+        if (userRepository.existsByEmail(req.getEmail())) {
+            return new MessageResponse("Error: Email already in use!");
         }
 
-        // Create new user account
         User user = new User(
-                signUpRequest.getUsername(),
-                signUpRequest.getEmail(),
-                encoder.encode(signUpRequest.getPassword()),
-                ERole.ROLE_USER // default
+                req.getUsername(),
+                req.getEmail(),
+                encoder.encode(req.getPassword()),
+                ERole.ROLE_USER
         );
 
         userRepository.save(user);
@@ -86,60 +126,29 @@ public class AuthService {
         return new MessageResponse("User registered successfully!");
     }
 
-    public JwtResponse googleLogin(String idTokenString) {
+    public JwtResponse googleOAuthLogin(String idTokenString) throws Exception {
 
-        GoogleIdTokenVerifier verifier =
-                new GoogleIdTokenVerifier.Builder(new NetHttpTransport(), new GsonFactory())
-                        .setAudience(Collections.singletonList(googleClientId))
-                        .build();
-
-        GoogleIdToken idToken;
-        try {
-            idToken = verifier.verify(idTokenString);
-        } catch (Exception e) {
-            throw new RuntimeException("Invalid Google ID Token");
-        }
-
-        if (idToken == null) {
-            throw new RuntimeException("Invalid Google ID Token");
-        }
-
-        GoogleIdToken.Payload payload = idToken.getPayload();
+        GoogleIdToken.Payload payload = googleAuthService.verify(idTokenString);
 
         String email = payload.getEmail();
         String name = (String) payload.get("name");
 
-        // Check if user exists
+        // user creation if not exists
         User user = userRepository.findByEmail(email).orElse(null);
 
-        if (user == null) {
-            // Create new user
+        if(user == null){
             user = new User();
             user.setEmail(email);
-            user.setUsername(email.split("@")[0]);
-            user.setPassword(encoder.encode(UUID.randomUUID().toString())); // FIX
+            user.setUsername(email);
+            user.setName(name);
             user.setRole(ERole.ROLE_USER);
             userRepository.save(user);
         }
 
-        // Bypass authenticationManager (Google users don't have password)
-        UserDetailsImpl userDetails = UserDetailsImpl.build(user);
+        String jwt = jwtUtils.generateTokenFromUsername(user.getUsername());
 
-        Authentication authentication = new UsernamePasswordAuthenticationToken(
-                userDetails,
-                null,
-                userDetails.getAuthorities()
-        );
-
-        String token = jwtUtils.generateJwtToken(authentication);
-
-        return new JwtResponse(
-                token,
-                user.getId(),
-                user.getUsername(),
-                user.getEmail(),
-                String.valueOf(Collections.singletonList(user.getRole().name())) // FIX
-        );
+        return new JwtResponse(jwt, user.getId(), user.getUsername(), user.getEmail(), user.getRole().name());
     }
+
 
 }
