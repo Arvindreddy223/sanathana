@@ -82,12 +82,5 @@ public class AuthController {
         authService.resetPassword(req.getEmail(), req.getNewPassword());
         return ResponseEntity.ok(new MessageResponse("Password reset successful!"));
     }
-    @PostMapping("/verify-otp")
-    public ResponseEntity<?> verifyOtp(@RequestBody VerifyOtpRequest req) {
-        return ResponseEntity.ok(
-                authService.verifyAndCreate(req, req.getOtp())
-        );
-    }
-
 
 }

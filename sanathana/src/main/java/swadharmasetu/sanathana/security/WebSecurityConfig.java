@@ -70,8 +70,10 @@ public class WebSecurityConfig {
                                 "/register.html",
                                 "/forgot-password.html",
                                 "/reset-password.html",
-                                "/profile-setup.html"
+                                "/profile-setup.html",
+                                "/home.html"   // <-- ADD THIS
                         ).permitAll()
+
 
 
                         // Static files
