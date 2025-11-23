@@ -39,6 +39,7 @@ public class WebSecurityConfig {
         return authProvider;
     }
 
+
     @Bean
     public AuthenticationManager authenticationManager(
             AuthenticationConfiguration authConfig) throws Exception {
@@ -53,22 +54,42 @@ public class WebSecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 
+
+
         http
                 .csrf(csrf -> csrf.disable())
                 .exceptionHandling(ex -> ex.authenticationEntryPoint(unauthorizedHandler))
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
+
+                        // Public pages → must allow
+                        .requestMatchers(
+                                "/",
+                                "/login.html",
+                                "/register.html",
+                                "/forgot-password.html",
+                                "/reset-password.html",
+                                "/profile-setup.html"
+                        ).permitAll()
+
+
+                        // Static files
+                        .requestMatchers("/css/**", "/js/**", "/images/**").permitAll()
+
+                        // All auth APIs (register, otp, forgot-password, reset-password)
                         .requestMatchers("/api/auth/**").permitAll()
 
+                        // Everything else must be authenticated
+                        .anyRequest().authenticated()
+                );
 
-                        .requestMatchers("/", "/index.html", "/home.html", "/css/**", "/js/**", "/images/**").permitAll()
 
-                        .anyRequest().authenticated());
 
         http.authenticationProvider(authenticationProvider());
         http.addFilterBefore(authTokenFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }
+
 }

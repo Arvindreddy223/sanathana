@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 public class homecontroller {
 
     @GetMapping("/")
-    public String home() {
-        return "redirect:/index.html";  // load static index.html
+    public String root() {
+        return "forward:/login.html";   // load file directly from /static
     }
 }

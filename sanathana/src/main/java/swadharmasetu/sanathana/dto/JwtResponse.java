@@ -8,8 +8,31 @@ public class JwtResponse {
     private String username;
     private String email;
     private String role;
-    private String name;   // <-- NEW FIELD (GOOGLE NAME)
+    private String name;
+    private boolean profileComplete;
 
+    // Constructor for normal login
+    public JwtResponse(String accessToken, Long id, String username, String email, String role, boolean profileComplete) {
+        this.token = accessToken;
+        this.id = id;
+        this.username = username;
+        this.email = email;
+        this.role = role;
+        this.profileComplete = profileComplete;
+    }
+
+    // Constructor for Google login with name
+    public JwtResponse(String accessToken, Long id, String username, String email, String role, String name, boolean profileComplete) {
+        this.token = accessToken;
+        this.id = id;
+        this.username = username;
+        this.email = email;
+        this.role = role;
+        this.name = name;
+        this.profileComplete = profileComplete;
+    }
+
+    // Default existing constructor (optional)
     public JwtResponse(String accessToken, Long id, String username, String email, String role) {
         this.token = accessToken;
         this.id = id;
@@ -18,17 +41,7 @@ public class JwtResponse {
         this.role = role;
     }
 
-    // NEW CONSTRUCTOR for GOOGLE LOGIN (with name)
-    public JwtResponse(String accessToken, Long id, String username, String email, String role, String name) {
-        this.token = accessToken;
-        this.id = id;
-        this.username = username;
-        this.email = email;
-        this.role = role;
-        this.name = name;
-    }
-
-    // GETTERS + SETTERS
+    // GETTERS & SETTERS
     public String getToken() { return token; }
     public void setToken(String token) { this.token = token; }
 
@@ -49,4 +62,7 @@ public class JwtResponse {
 
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
+
+    public boolean isProfileComplete() { return profileComplete; }
+    public void setProfileComplete(boolean profileComplete) { this.profileComplete = profileComplete; }
 }

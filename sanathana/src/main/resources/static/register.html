@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Swadharma Setu — Register</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+    <style>
+        body {
+            background: linear-gradient(90deg, #ffb562 0%, #ff9848 50%, #ff8c42 100%);
+            min-height: 100vh;
+            margin: 0;
+            font-family: Georgia, 'Times New Roman', serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .symbol {
+            position: absolute;
+            font-size: 140px;
+            opacity: 0.12;
+            color: #fff;
+            text-shadow: 0 0 18px rgba(255,255,200,0.7);
+            animation: float 6s infinite ease-in-out;
+            user-select: none;
+        }
+        .symbol.om { left: 4%; top: 18%; }
+        .symbol.swastik { right: 5%; bottom: 15%; }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-14px); }
+            100% { transform: translateY(0); }
+        }
+
+        .card-box {
+            background: #ffffffea;
+            width: 460px;
+            padding: 35px;
+            border-radius: 22px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+            animation: fadeIn 1s ease;
+            z-index: 10;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #5a2600;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: #784a28;
+        }
+
+        .form-control {
+            border-radius: 12px;
+            border: 2px solid #ffc38a;
+            transition: 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: #ff8c42;
+            box-shadow: 0 0 10px rgba(255,140,66,0.5);
+        }
+
+        .btn-auth {
+            background: linear-gradient(90deg, #ff8c42, #ffb36b);
+            border: none;
+            color: #fff;
+            padding: 12px;
+            border-radius: 30px;
+            width: 100%;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .btn-auth:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255,140,66,0.4);
+        }
+
+        a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #8a3f00;
+        }
+        a:hover {
+            color: #d45d00;
+        }
+
+        #otpPopup {
+            display:none;
+            position:fixed;
+            top:0; left:0;
+            width:100%; height:100%;
+            background:rgba(0,0,0,0.4);
+            backdrop-filter:blur(3px);
+            z-index:999;
+            align-items:center;
+            justify-content:center;
+        }
+        #otpPopup .popup-box {
+            background:white;
+            padding:25px;
+            width:350px;
+            border-radius:18px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.2);
+            animation: fadeIn 0.4s ease;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="symbol om">🕉</div>
+<div class="symbol swastik">卐</div>
+
+<div class="card-box">
+    <h3 class="title text-center">Create an Account</h3>
+    <p class="subtitle text-center mb-3">Join the Swadharma Setu community</p>
+
+    <form id="registerForm">
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <input id="firstName" class="form-control" placeholder="First name" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <input id="lastName" class="form-control" placeholder="Last name" required>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <input id="age" type="number" class="form-control" placeholder="Age" required>
+        </div>
+
+        <div class="mb-3">
+            <input id="profession" class="form-control" placeholder="Profession (optional)">
+        </div>
+
+        <div class="mb-3">
+            <input id="email" type="email" class="form-control" placeholder="Email address" required>
+        </div>
+
+        <div class="mb-3">
+            <input id="password" type="password" class="form-control" placeholder="Password (min 6 chars)" minlength="6" required>
+        </div>
+
+        <button class="btn-auth" type="submit">Create Account</button>
+    </form>
+
+    <p class="text-center mt-3">
+        Already registered? <a href="login.html">Login</a>
+    </p>
+</div>
+
+
+<!-- OTP POPUP -->
+<div id="otpPopup">
+    <div class="popup-box">
+        <h4 class="text-center">Verify Email</h4>
+        <p class="text-center text-muted">Enter the OTP sent to your email</p>
+
+        <input id="otpInput" class="form-control mb-3" placeholder="Enter OTP">
+
+        <button class="btn-auth w-100" onclick="verifyOtp()">Verify OTP</button>
+    </div>
+</div>
+
+
+<script>
+    const API = "http://localhost:8080/api/auth";
+    let signupData = {};
+
+    // STEP 1 → SEND OTP
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        signupData = {
+            username: email.value.trim(),
+            email: email.value.trim(),
+            password: password.value,
+            firstName: firstName.value.trim(),
+            lastName: lastName.value.trim(),
+            age: Number(age.value),
+            profession: profession.value.trim()
+        };
+
+        const res = await fetch(API + "/send-otp", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(signupData)
+        });
+
+        const data = await res.json();
+
+        if (!res.ok || data.message.startsWith("Error")) {
+            alert(data.message);
+            return;
+        }
+
+        alert("OTP Sent to your email!");
+        document.getElementById("otpPopup").style.display = "flex";
+    });
+
+
+    // STEP 2 → VERIFY OTP & CREATE ACCOUNT
+    async function verifyOtp() {
+        const otp = document.getElementById("otpInput").value.trim();
+
+        if (!otp) return alert("Enter OTP");
+
+        const res = await fetch(API + "/verify-otp?otp=" + otp, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(signupData)
+        });
+
+        const data = await res.json();
+
+        if (data.message.startsWith("Error")) {
+            alert(data.message);
+            return;
+        }
+
+        alert("Account created successfully!");
+        location.href = "login.html";
+    }
+</script>
+
+</body>
+</html>
