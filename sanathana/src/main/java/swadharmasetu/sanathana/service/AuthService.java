@@ -87,11 +87,13 @@ public class AuthService {
         user.setLastName(req.getLastName());
         user.setAge(req.getAge());
         user.setProfession(req.getProfession());
+        user.setLocation(req.getLocation()); // <--- new
 
         userRepository.save(user);
 
         return new MessageResponse("User registered successfully!");
     }
+
 
     // ---------- GOOGLE LOGIN ----------
     public JwtResponse googleOAuthLogin(String idTokenString) throws Exception {
@@ -193,6 +195,7 @@ public class AuthService {
         user.setLastName(req.getLastName());
         user.setAge(req.getAge());
         user.setProfession(req.getProfession());
+        user.setLocation(req.getLocation()); // <--- new
 
         userRepository.save(user);
 
@@ -260,6 +263,42 @@ public class AuthService {
         return String.valueOf((int) (Math.random() * 900000) + 100000);
     }
 
+    public String resendOtp(String email) {
 
+        // Check if OTP already generated (register or forgot)
+        Optional<OtpVerification> existingOtp = otpRepo.findByEmail(email);
 
+        // If user exists → forgot password scenario
+        Optional<User> user = userRepository.findByEmail(email);
+
+        if (user.isEmpty() && existingOtp.isEmpty()) {
+            throw new RuntimeException("Email not found");
+        }
+
+        // Generate new OTP
+        String otp = generateOtp();
+
+        // Delete previous OTP
+        otpRepo.deleteByEmail(email);
+
+        // Save new OTP
+        OtpVerification entity = new OtpVerification();
+        entity.setEmail(email);
+        entity.setOtp(otp);
+        entity.setExpiryTime(System.currentTimeMillis() + 5 * 60 * 1000);
+
+        otpRepo.save(entity);
+
+        // If user exists → forgot password email template
+        if (user.isPresent()) {
+            emailService.sendPasswordResetOtp(email, otp);
+        } else {
+            // User does NOT exist → register/verification OTP
+            emailService.sendVerificationOtp(email, otp);
+        }
+
+        return "OTP resent successfully";
     }
+
+
+}

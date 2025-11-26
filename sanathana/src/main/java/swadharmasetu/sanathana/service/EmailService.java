@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class EmailService {
 
+
     private final Logger log = LoggerFactory.getLogger(EmailService.class);
 
     @Autowired

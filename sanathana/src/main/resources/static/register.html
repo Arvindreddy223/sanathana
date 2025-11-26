@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Swadharma Setu — Register</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
@@ -12,29 +12,10 @@
             background: linear-gradient(90deg, #ffb562 0%, #ff9848 50%, #ff8c42 100%);
             min-height: 100vh;
             margin: 0;
-            font-family: Georgia, 'Times New Roman', serif;
+            font-family: Georgia, serif;
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
-        }
-
-        .symbol {
-            position: absolute;
-            font-size: 140px;
-            opacity: 0.12;
-            color: #fff;
-            text-shadow: 0 0 18px rgba(255,255,200,0.7);
-            animation: float 6s infinite ease-in-out;
-            user-select: none;
-        }
-        .symbol.om { left: 4%; top: 18%; }
-        .symbol.swastik { right: 5%; bottom: 15%; }
-
-        @keyframes float {
-            0% { transform: translateY(0); }
-            50% { transform: translateY(-14px); }
-            100% { transform: translateY(0); }
         }
 
         .card-box {
@@ -43,61 +24,36 @@
             padding: 35px;
             border-radius: 22px;
             box-shadow: 0 12px 28px rgba(0,0,0,0.18);
-            animation: fadeIn 1s ease;
-            z-index: 10;
-        }
-
-        @keyframes fadeIn {
-            0% { opacity: 0; transform: translateY(40px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
-
-        .title {
-            font-size: 32px;
-            font-weight: bold;
-            color: #5a2600;
-        }
-
-        .subtitle {
-            font-size: 15px;
-            color: #784a28;
         }
 
         .form-control {
             border-radius: 12px;
             border: 2px solid #ffc38a;
-            transition: 0.3s;
-        }
-
-        .form-control:focus {
-            border-color: #ff8c42;
-            box-shadow: 0 0 10px rgba(255,140,66,0.5);
         }
 
         .btn-auth {
             background: linear-gradient(90deg, #ff8c42, #ffb36b);
-            border: none;
             color: #fff;
             padding: 12px;
             border-radius: 30px;
             width: 100%;
             font-weight: bold;
-            transition: .3s;
         }
 
-        .btn-auth:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(255,140,66,0.4);
+        .toast-custom {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #ffffffee;
+            padding: 10px 16px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            opacity: 0;
+            transform: translateY(-15px);
+            transition: 0.25s ease;
+            z-index: 999999;
         }
-
-        a {
-            text-decoration: none;
-            font-weight: 600;
-            color: #8a3f00;
-        }
-        a:hover {
-            color: #d45d00;
-        }
+        .toast-custom.show { opacity: 1; transform: translateY(0); }
 
         #otpPopup {
             display:none;
@@ -105,31 +61,85 @@
             top:0; left:0;
             width:100%; height:100%;
             background:rgba(0,0,0,0.4);
-            backdrop-filter:blur(3px);
-            z-index:999;
             align-items:center;
             justify-content:center;
         }
-        #otpPopup .popup-box {
-            background:white;
-            padding:25px;
-            width:350px;
-            border-radius:18px;
-            box-shadow:0 10px 25px rgba(0,0,0,0.2);
-            animation: fadeIn 0.4s ease;
+        /* BACKDROP */
+        .success-popup {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            backdrop-filter: blur(10px);
+            background: rgba(0,0,0,0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999999;
         }
-    </style>
 
+        /* CARD */
+        .success-card {
+            background: linear-gradient(135deg, #fff7ef, #ffe2c6);
+            padding: 35px 40px;
+            width: 340px;
+            text-align: center;
+            border-radius: 24px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+            animation: popIn 0.45s ease;
+        }
+
+        /* OUTER CIRCLE */
+        .success-icon .circle {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            border: 5px solid #ff8c42;
+            background: white;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* PERFECT CENTERED TICK */
+        .checkmark {
+            width: 28px;
+            height: 55px;
+            border-right: 5px solid #ff8c42;
+            border-bottom: 5px solid #ff8c42;
+            transform: rotate(45deg);
+            margin-top: -5px;
+        }
+
+        /* TEXT */
+        .success-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #6a3200;
+            margin-top: 18px;
+        }
+
+        .success-desc {
+            font-size: 16px;
+            color: #8a4b10;
+            margin-top: 4px;
+        }
+
+        .hidden { display: none; }
+
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to   { transform: scale(1); opacity: 1; }
+        }
+
+    </style>
 </head>
 
 <body>
 
-<div class="symbol om">🕉</div>
-<div class="symbol swastik">卐</div>
-
 <div class="card-box">
     <h3 class="title text-center">Create an Account</h3>
-    <p class="subtitle text-center mb-3">Join the Swadharma Setu community</p>
+    <p class="text-center mb-3">Join the Swadharma Setu community</p>
 
     <form id="registerForm">
         <div class="row">
@@ -150,7 +160,11 @@
         </div>
 
         <div class="mb-3">
-            <input id="email" type="email" class="form-control" placeholder="Email address" required>
+            <input id="userLocation" class="form-control" placeholder="Location (City, State)" required>
+        </div>
+
+        <div class="mb-3">
+            <input id="email" type="email" class="form-control" placeholder="Email" required>
         </div>
 
         <div class="mb-3">
@@ -159,31 +173,49 @@
 
         <button class="btn-auth" type="submit">Create Account</button>
     </form>
-
-    <p class="text-center mt-3">
-        Already registered? <a href="login.html">Login</a>
-    </p>
 </div>
-
 
 <!-- OTP POPUP -->
 <div id="otpPopup">
-    <div class="popup-box">
+    <div class="card-box" style="width:350px;">
         <h4 class="text-center">Verify Email</h4>
-        <p class="text-center text-muted">Enter the OTP sent to your email</p>
-
         <input id="otpInput" class="form-control mb-3" placeholder="Enter OTP">
-
-        <button class="btn-auth w-100" onclick="verifyOtp()">Verify OTP</button>
+        <p class="text-center"><span id="otpTimer">60</span> sec remaining</p>
+        <button class="btn-auth" onclick="verifyOtp()">Verify OTP</button>
     </div>
 </div>
 
+<!-- ACCOUNT CREATED POPUP -->
+<div id="successPopup" class="success-popup hidden">
+    <div class="success-card">
+
+        <div class="success-icon">
+            <div class="circle">
+                <div class="checkmark"></div>
+            </div>
+        </div>
+
+        <h2 class="success-title">Account Created</h2>
+        <p class="success-desc">Welcome to Swadharma Setu</p>
+    </div>
+</div>
+
+<div id="toast" class="toast-custom">
+    <span class="toast-message"></span>
+</div>
 
 <script>
     const API = "http://localhost:8080/api/auth";
     let signupData = {};
+    let otpTimerInterval;
 
-    // STEP 1 → SEND OTP
+    function showToast(msg){
+        const t = document.getElementById("toast");
+        t.querySelector(".toast-message").innerText = msg;
+        t.classList.add("show");
+        setTimeout(()=>t.classList.remove("show"), 2500);
+    }
+
     document.getElementById("registerForm").addEventListener("submit", async (e) => {
         e.preventDefault();
 
@@ -194,8 +226,11 @@
             firstName: firstName.value.trim(),
             lastName: lastName.value.trim(),
             age: Number(age.value),
-            profession: profession.value.trim()
+            profession: profession.value.trim(),
+            location: document.getElementById("userLocation").value.trim()
         };
+
+        console.log("Sending JSON:", signupData);
 
         const res = await fetch(API + "/send-otp", {
             method: "POST",
@@ -205,21 +240,16 @@
 
         const data = await res.json();
 
-        if (!res.ok || data.message.startsWith("Error")) {
-            alert(data.message);
-            return;
-        }
+        if (!res.ok) return showToast(data.message);
 
-        alert("OTP Sent to your email!");
+        showToast("OTP sent!");
         document.getElementById("otpPopup").style.display = "flex";
+        startOtpTimer();
     });
 
-
-    // STEP 2 → VERIFY OTP & CREATE ACCOUNT
-    async function verifyOtp() {
-        const otp = document.getElementById("otpInput").value.trim();
-
-        if (!otp) return alert("Enter OTP");
+    async function verifyOtp(){
+        const otp = otpInput.value.trim();
+        if (!otp) return showToast("Enter OTP");
 
         const res = await fetch(API + "/verify-otp?otp=" + otp, {
             method: "POST",
@@ -228,14 +258,27 @@
         });
 
         const data = await res.json();
+        if (!res.ok) return showToast(data.message);
 
-        if (data.message.startsWith("Error")) {
-            alert(data.message);
-            return;
-        }
+        document.getElementById("successPopup").classList.remove("hidden");
 
-        alert("Account created successfully!");
-        location.href = "login.html";
+        setTimeout(() => {
+            window.location.href = "login.html";
+        }, 2000);
+
+    }
+
+    function startOtpTimer(){
+        let sec = 60;
+        otpTimer.textContent = sec;
+
+        clearInterval(otpTimerInterval);
+
+        otpTimerInterval = setInterval(()=>{
+            sec--;
+            otpTimer.textContent = sec;
+            if (sec <= 0) clearInterval(otpTimerInterval);
+        },1000);
     }
 </script>
 

@@ -24,6 +24,9 @@ public class User {
     private String lastName;
     private Integer age;
     private String profession;
+    private String location;
+
+
 
     // For Google or display name
     private String name;
@@ -93,4 +96,6 @@ public class User {
     public String getProfession() { return profession; }
     public void setProfession(String profession) { this.profession = profession; }
 
+    public String getLocation() { return location; }
+    public void setLocation(String location) { this.location = location; }
 }

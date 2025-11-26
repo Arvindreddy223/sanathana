@@ -24,6 +24,8 @@ public class SignupRequest {
     private String lastName;
     private Integer age;
     private String profession;
+    private String location;
+
 
     public String getUsername() { return username; }
     public void setUsername(String username) { this.username = username; }
@@ -45,4 +47,7 @@ public class SignupRequest {
 
     public String getProfession() { return profession; }
     public void setProfession(String profession) { this.profession = profession; }
+
+    public String getLocation() { return location; }
+    public void setLocation(String location) { this.location = location; }
 }
