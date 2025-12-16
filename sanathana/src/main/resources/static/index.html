@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Swadharma Setu — Splash</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, #ffcc8a, #ffa956, #ff8c42);
+            overflow: hidden;
+            font-family: Georgia, serif;
+        }
+
+        /* Main container scales with screen size */
+        .splash {
+            position: relative;
+            width: min(70vw, 460px);
+            height: min(70vw, 460px);
+
+            /* Updated slower animation */
+            animation: popIn 3s ease-out forwards;
+            transform: scale(0.4);
+            opacity: 0;
+        }
+
+        @keyframes popIn {
+            0%   { transform: scale(0.4); opacity: 0; }
+            30%  { transform: scale(0.6); opacity: 0.4; }
+            40%  { transform: scale(1.08); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+
+        /* OM Symbol */
+        .om {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: min(22vw, 150px);
+            font-weight: bold;
+            z-index: 10;
+            color: #ff6a00;
+            text-shadow: 0 0 20px rgba(255,255,255,0.6);
+        }
+
+        /* Rings */
+        .ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        /* Dots */
+        .dot {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.9);
+        }
+
+        .big { width: 12px; height: 12px; }
+        .small { width: 6px; height: 6px; }
+
+        /* Rotations */
+        @keyframes rotateCW {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
+
+        @keyframes rotateCCW {
+            from { transform: rotate(360deg); }
+            to   { transform: rotate(0deg); }
+        }
+
+        /* slow, peaceful rotation */
+        .ring1 { animation: rotateCW 28s linear infinite; }
+        .ring2 { animation: rotateCCW 36s linear infinite; }
+        .ring3 { animation: rotateCW 48s linear infinite; }
+
+
+        /* Fade out before redirect */
+        .fadeOut { animation: fadeOut 1s forwards; }
+        @keyframes fadeOut { to { opacity: 0; } }
+    </style>
+</head>
+
+<body>
+
+<div class="splash">
+    <div class="om">ॐ</div>
+
+    <div class="ring ring1" id="ring1"></div>
+    <div class="ring ring2" id="ring2"></div>
+    <div class="ring ring3" id="ring3"></div>
+</div>
+
+<script>
+    /*
+        RESPONSIVE RING GENERATION
+        - Uses container size dynamically
+        - Always keeps perfect center
+        - No top-bottom gap issues
+    */
+    function generateRing(ringId, count, scale) {
+        const ring = document.getElementById(ringId);
+        ring.innerHTML = "";
+
+        const container = document.querySelector(".splash");
+        const size = container.offsetWidth;
+        const radius = (size / 2) * scale;
+        const center = size / 2;
+
+        for (let i = 0; i < count; i++) {
+            const angle = (i / count) * Math.PI * 2;
+
+            const x = center + Math.cos(angle) * radius;
+            const y = center + Math.sin(angle) * radius;
+
+            const dot = document.createElement("div");
+            dot.classList.add("dot");
+
+            // alternating pattern big-small-big-small
+            dot.classList.add(i % 2 === 0 ? "big" : "small");
+
+            // properly center the dot itself
+            dot.style.left = (x - (i % 2 === 0 ? 6 : 3)) + "px";
+            dot.style.top = (y - (i % 2 === 0 ? 6 : 3)) + "px";
+
+            ring.appendChild(dot);
+        }
+    }
+
+    function buildAllRings() {
+        generateRing("ring1", 60, 0.95);  // outer
+        generateRing("ring2", 60, 0.72);  // mid
+        generateRing("ring3", 60, 0.48);  // inner
+    }
+
+    buildAllRings();
+    window.addEventListener("resize", buildAllRings);
+
+    // Redirect after 5s
+    setTimeout(() => {
+        document.body.classList.add("fadeOut");
+        setTimeout(() => {
+            window.location.href = "login.html";
+        }, 900);
+    }, 5000);
+</script>
+
+</body>
+</html>

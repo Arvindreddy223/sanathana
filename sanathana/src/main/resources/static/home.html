@@ -238,14 +238,33 @@
         .temple-title{ color:#8B4513; font-size:1.5rem; margin-bottom:.5rem; font-weight:700; }
         .temple-location{ color:#FF6B35; font-size:.95rem; margin-bottom:.8rem; display:flex; align-items:center; gap:.5rem; }
         .temple-description{ color:#666; font-size:.95rem; line-height:1.7; }
-        .read-more-btn{
-            display:inline-block; background:linear-gradient(135deg,#FF6B35,#FDC360); color:#fff !important; padding:10px 20px;
-            font-size:1rem; font-weight:700; border:none; border-radius:10px; cursor:pointer; transition:all .3s ease;
-            box-shadow:0 6px 12px rgba(255,107,53,.3);
+        .read-more-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff7a3f 0%, #febe70 100%);
+            /* #ff7a3f → slightly deeper orange
+               #febe70 → bright soft yellow */
+
+            color: #ffffff !important;
+            padding: 12px 28px;
+            font-size: 1.1rem;
+            font-weight: 700;
+
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            text-decoration: none;
+
+            box-shadow: 0 10px 25px rgba(255, 125, 60, 0.35);
+            transition: all 0.28s ease;
         }
-        .read-more-btn:hover{ transform:translateY(-4px) scale(1.02); box-shadow:0 12px 25px rgba(255,107,53,.5); }
-        .modal.fade .modal-dialog{ transform:translateY(-50px); transition:transform .4s ease-out; }
-        .modal.fade.show .modal-dialog{ transform:translateY(0); }
+
+        .read-more-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(255, 125, 60, 0.5);
+            text-decoration: none;
+            color: #ffffff !important;
+        }
+
 
         /* GRID + SLIDER for temples */
         .grid-box{

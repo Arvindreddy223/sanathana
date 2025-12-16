@@ -210,7 +210,8 @@ public class AuthService {
 
         Optional<User> user = userRepository.findByEmail(email);
         if (user.isEmpty()) {
-            throw new RuntimeException("No account found with this email");
+            return "No account found with this email";
+
         }
 
         String otp = generateOtp();

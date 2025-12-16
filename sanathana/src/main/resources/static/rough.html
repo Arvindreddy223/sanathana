@@ -1,0 +1,695 @@
+<!-- PART 1/3: Navbar + Dashboard + Content placeholders (includes full original CSS) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swadharma Setu - User Dashboard (Part 1/3)</title>
+
+    <!-- Bootstrap (single include) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Poppins (for numbers used in the Impact / overview) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ---------- ORIGINAL DASHBOARD CSS (kept unchanged) ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #FF6B35;
+            --primary-dark: #E85A2B;
+            --secondary: #FDC360;
+            --accent: #FF8C42;
+            --light: #FFF9E6;
+            --dark: #2E2E2E;
+            --success: #4CAF50;
+            --warning: #FF7043;
+            --gray: #757575;
+            --light-gray: #F5F5F5;
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            --gradient-light: linear-gradient(135deg, #FFA726 0%, #FFCA28 100%);
+        }
+
+        body {
+            background-color: #FFFDF5;
+            color: var(--dark);
+            line-height: 1.6;
+            background: linear-gradient(135deg, #FDC360 0%, #FFEAA7 25%, #FFF 50%, #FFEAA7 75%, #FDC360 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, rgba(253,195,96,.95) 0%, rgba(255,234,167,.95) 50%, rgba(253,195,96,.95) 100%);
+            padding: 0.3rem 0;
+            box-shadow: 0 4px 20px rgba(139,69,19,.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar {
+            padding: .2rem 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,.2));
+        }
+
+        .logo-text h1 {
+            color: #8B4513;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(255,255,255,.5);
+        }
+
+        .logo-text p {
+            color: #D2691E;
+            font-size: .75rem;
+            font-style: italic;
+            margin: 0;
+        }
+
+        .navbar-nav .nav-link {
+            color: #8B4513 !important;
+            font-weight: 600;
+            padding: .25rem .7rem !important;
+            margin: 0 .1rem;
+            border-radius: 8px;
+            transition: all .3s ease-in-out;
+            font-size: .9rem;
+        }
+
+        .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active {
+            background: rgba(139,69,19,.1);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(139,69,19,.2);
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .notification {
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .notification:hover {
+            transform: translateY(-2px);
+        }
+
+        .notification i {
+            font-size: 1.3rem;
+            color: #8B4513;
+        }
+
+        .notification .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--warning);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Dropdown Menu */
+        .dropdown-menu {
+            background: linear-gradient(135deg, #FFEAA7, #FFA726);
+            border: none;
+            box-shadow: 0 4px 12px rgba(255, 167, 38, 0.2);
+            border-radius: 8px;
+            padding: 0.5rem 0;
+            min-width: 200px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .dropdown-item {
+            color: #8B4513;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .dropdown-item:hover {
+            background-color: rgba(139, 69, 19, 0.1);
+            color: #8B4513;
+            transform: translateX(5px);
+        }
+
+        .dropdown-divider {
+            border-top: 1px solid rgba(139, 69, 19, 0.2);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .user-profile:hover {
+            transform: translateY(-2px);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary);
+            font-weight: bold;
+            border: 2px solid var(--secondary);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .user-profile:hover .user-avatar {
+            transform: scale(1.1);
+            box-shadow: 0 0 12px rgba(255, 167, 38, 0.4);
+        }
+
+        /* Main Dashboard Content */
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .dashboard-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .dashboard-header h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: #8B4513;
+            text-shadow: 0 0 12px rgba(255,185,80,.5);
+        }
+
+        .dashboard-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(255, 167, 38, 0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-left: 4px solid var(--primary);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 24px rgba(255, 167, 38, 0.3);
+        }
+
+        .stat-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out;
+            z-index: 1;
+        }
+
+        .stat-card:hover::before {
+            opacity: 0.05;
+        }
+
+        .stat-card::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 8px;
+            background: rgba(255, 167, 38, 0.5);
+            filter: blur(8px);
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out;
+        }
+
+        .stat-card:hover::after {
+            opacity: 0.7;
+        }
+
+        .stat-card-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-card i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            transition: all 0.4s ease-in-out;
+        }
+
+        .stat-card:hover i {
+            transform: scale(1.1);
+        }
+
+        .stat-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            transition: all 0.4s ease-in-out;
+        }
+
+        .stat-card:hover h3 {
+            color: var(--primary-dark);
+        }
+
+        .stat-card p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            transition: all 0.4s ease-in-out;
+        }
+
+        .stat-card:hover p {
+            color: var(--dark);
+        }
+
+        /* Explore Section */
+        .explore-section {
+            margin-bottom: 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .section-header h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+
+        .section-header a {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .section-header a:hover {
+            color: var(--secondary);
+            transform: translateX(3px);
+        }
+
+        .explore-tiles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .explore-tile {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 4px 12px rgba(255, 167, 38, 0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+            color: var(--dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-top: 4px solid var(--secondary);
+        }
+
+        /* Enhanced Hover Animations */
+        .explore-tile:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 16px 32px rgba(255, 167, 38, 0.35);
+            color: var(--dark);
+        }
+
+        .explore-tile::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out;
+            z-index: 1;
+        }
+
+        .explore-tile:hover::before {
+            opacity: 0.08;
+        }
+
+        .explore-tile::after {
+            content: "";
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 12px;
+            background: rgba(255, 167, 38, 0.6);
+            filter: blur(12px);
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out;
+        }
+
+        .explore-tile:hover::after {
+            opacity: 0.8;
+        }
+
+        .tile-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        .tile-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.4s ease-in-out;
+            box-shadow: 0 4px 8px rgba(255, 167, 38, 0.2);
+            background-color: #FFE0B2;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .tile-icon i {
+            font-size: 2.8rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .temple-icon {
+            background-color: #FFE0B2;
+            background-image: url('https://png.pngtree.com/png-vector/20250118/ourmid/pngtree-ornate-colorful-indian-temple-clipart-hindu-architecture-illustration-png-image_15259873.png');
+            background-size: 100% auto;
+            background-repeat: no-repeat;
+            background-position: center center;
+        }
+
+        .festival-icon {
+            background-color: #FFE0B2;
+            /* retained original base64 image you provided */
+            background-image: url('data:image/webp;base64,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...);
+
+    </style>
+</head>
+<body>
+<!-- Header / Nav (kept visually identical; Impact button will open standalone impact page in Part 2/3) -->
+<header>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <div class="logo">
+                    <div class="logo-icon">🕉</div>
+                    <div class="logo-text">
+                        <h1>Swadharma Setu</h1>
+                        <p>The Bridge to Self-Duty</p>
+                    </div>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"><i class="fas fa-bars" style="color: #8B4513;"></i></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="javascript:void(0)" onclick="showDashboard()"><i class="fas fa-home me-1"></i> Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-info-circle me-1"></i> About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-chart-line me-1"></i> User Activity</a></li>
+
+                    <!-- Impact button: will call showImpactPage() (defined in Part 3) -->
+                    <li class="nav-item"><a class="nav-link" href="javascript:void(0)" onclick="showImpactPage()"><i class="fas fa-layer-group me-1"></i> Impact</a></li>
+
+                    <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-cog me-1"></i> Admin Panel</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-user me-1"></i> Profile
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-user-circle me-2"></i> My Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-edit me-2"></i> Edit Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-lock me-2"></i> Change Password</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-sign-out-alt me-2"></i> Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            <div class="user-actions">
+                <div class="notification">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </div>
+                <div class="dropdown">
+                    <a class="dropdown-toggle user-profile text-decoration-none" href="#" role="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        <div class="user-avatar">JD</div>
+                        <span style="color: #8B4513;">John Doe</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-user-circle me-2"></i> My Profile</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i> Settings</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-question-circle me-2"></i> Help & Support</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-sign-out-alt me-2"></i> Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<!-- Main Dashboard Container (Option A main dashboard) -->
+<div class="dashboard-container sanskrit-bg" id="dashboard">
+    <div class="dashboard-header">
+        <h2>Swadharma Setu Dashboard</h2>
+        <p>Welcome back, John! Here's your cultural activity overview.</p>
+    </div>
+
+    <div class="stats-cards">
+        <div class="stat-card">
+            <div class="stat-card-content">
+                <i class="fas fa-users"></i>
+                <h3>12,458</h3>
+                <p>Total Users</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card-content">
+                <i class="fas fa-book-open"></i>
+                <h3>2,347</h3>
+                <p>Articles Published</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card-content">
+                <i class="fas fa-chart-bar"></i>
+                <h3>86.5%</h3>
+                <p>Engagement Rate</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card-content">
+                <i class="fas fa-calendar-alt"></i>
+                <h3>142</h3>
+                <p>Upcoming Events</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Explore Section -->
+    <div class="explore-section">
+        <div class="section-header">
+            <h3>Explore Our Cultural Heritage</h3>
+            <a href="#">View All <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="explore-tiles">
+            <a href="javascript:void(0)" class="explore-tile" onclick="showPage('temples')">
+                <div class="tile-content">
+                    <div class="tile-icon temple-icon"></div>
+                    <h4>Explore Temples</h4>
+                    <p>Discover sacred temples and their spiritual significance</p>
+                </div>
+            </a>
+            <a href="javascript:void(0)" class="explore-tile" onclick="showPage('festivals')">
+                <div class="tile-content">
+                    <div class="tile-icon festival-icon"></div>
+                    <h4>Explore Festivals</h4>
+                    <p>Learn about traditional festivals and celebrations</p>
+                </div>
+            </a>
+            <a href="javascript:void(0)" class="explore-tile" onclick="showPage('articles')">
+                <div class="tile-content">
+                    <div class="tile-icon culture-icon"></div>
+                    <h4>Explore Culture</h4>
+                    <p>Immerse in rich cultural traditions and practices</p>
+                </div>
+            </a>
+            <a href="javascript:void(0)" class="explore-tile" onclick="showPage('videos')">
+                <div class="tile-content">
+                    <div class="tile-icon video-icon"></div>
+                    <h4>Explore Videos</h4>
+                    <p>Watch educational and cultural videos</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div class="dashboard-content">
+        <div class="chart-container">
+            <div class="section-header">
+                <h3>Cultural Engagement Overview</h3>
+                <a href="#">View Details <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="chart-placeholder">
+                <i class="fas fa-chart-line" style="font-size: 3rem; color: var(--secondary);"></i>
+                <span style="margin-left: 10px; color: var(--primary);">Cultural Activity Chart</span>
+            </div>
+        </div>
+
+        <div class="right-column">
+            <div class="recent-activity">
+                <div class="section-header">
+                    <h3>Recent Activity</h3>
+                    <a href="#">See All <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <ul class="activity-list">
+                    <li class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="activity-details">
+                            <h4>New user registered</h4>
+                            <p>5 minutes ago</p>
+                        </div>
+                    </li>
+                    <li class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="activity-details">
+                            <h4>New article published</h4>
+                            <p>15 minutes ago</p>
+                        </div>
+                    </li>
+                    <li class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="activity-details">
+                            <h4>Event scheduled</h4>
+                            <p>2 hours ago</p>
+                        </div>
+                    </li>
+                    <li class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-comment"></i>
+                        </div>
+                        <div class="activity-details">
+                            <h4>New comment received</h4>
+                            <p>Yesterday</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="quick-actions">
+                <div class="section-header">
+                    <h3>Quick Actions</h3>
+                </div>
+                <div class="action-buttons">
+                    <a href="#" class="action-btn">
+                        <i class="fas fa-plus"></i>
+                        <span>Add New Content</span>
+                    </a>
+                    <a href="#" class="action-btn">
+                        <i class="fas fa-file-export"></i>
+                        <span>Generate Report</span>
+                    </a>
+                    <a href="#" class="action-btn">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                    <a href="#" class="action-btn">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Help & Support</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- content-page placeholders (Temples/Festivals/Articles/Videos) will be in Part 2 or 3 -->
